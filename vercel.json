@@ -35,5 +35,17 @@
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/influencer-ugc",
+      "destination": "/video-production",
+      "permanent": true
+    },
+    {
+      "source": "/performance-marketing",
+      "destination": "/meta-ads",
+      "permanent": true
+    }
   ]
 }

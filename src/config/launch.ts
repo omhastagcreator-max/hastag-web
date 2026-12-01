@@ -12,7 +12,7 @@
  * To launch the new pages: set this to true, then add back the two redirects listed
  * in LAUNCH_CHECKLIST.md to vercel.json, and add the Razorpay keys (BOOKING_SETUP.md).
  */
-export const NEW_SERVICE_PAGES = false;
+export const NEW_SERVICE_PAGES = true;
 
 /** Where the "Video production" and "Meta Ads" links point, depending on the switch. */
 export const ROUTES = {
