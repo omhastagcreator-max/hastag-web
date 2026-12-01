@@ -1,10 +1,11 @@
 import { useCallback } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { track } from "@/lib/track";
+import { requestBooking } from "./BookingProvider";
+import { FREE_CTA_LABEL, NEW_SERVICE_PAGES } from "@/config/launch";
 
 export const AUDIT_FORM_ID = "audit-form";
-export const PRIMARY_CTA_LABEL = "Get My Free Video Strategy";
+export const PRIMARY_CTA_LABEL = NEW_SERVICE_PAGES ? "Book Your Strategy Session · ₹99" : FREE_CTA_LABEL;
 
 /**
  * Smooth-scroll an element into view, honouring its CSS scroll-margin-top.
@@ -61,19 +62,15 @@ export function scrollToAuditForm(targetId: string = AUDIT_FORM_ID) {
   return true;
 }
 
+/**
+ * The site's primary conversion action. Every "audit" / "strategy" CTA now opens the
+ * ₹99 strategy-session questionnaire (BookingModal) instead of scrolling to the old free form.
+ * `targetId` is kept for backwards compatibility with existing callers.
+ */
 export function useAuditCTA() {
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  return useCallback(
-    (source: string, targetId: string = AUDIT_FORM_ID) => {
-      track("CTA_Click", { cta_location: source, page_path: location.pathname });
-      // Scroll to the form if this page has one (home page or any editor-built landing page)
-      if (scrollToAuditForm(targetId)) return;
-      navigate(`/#${AUDIT_FORM_ID}`);
-    },
-    [location.pathname, navigate]
-  );
+  return useCallback((source: string, _targetId?: string) => {
+    requestBooking({ source });
+  }, []);
 }
 
 type Variant = "primary" | "dark" | "light";

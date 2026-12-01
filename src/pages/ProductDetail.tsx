@@ -3,7 +3,8 @@ import { useParams, Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { supabase } from "@/lib/supabase";
-import { useRazorpay } from "react-razorpay";
+import { useProductCheckout } from "@/lib/useProductCheckout";
+import { requestBooking } from "@/components/BookingProvider";
 
 import { motion } from "framer-motion";
 import { ArrowLeft, ShoppingCart, CalendarRange, Check, ShieldCheck, Zap } from "lucide-react";
@@ -13,7 +14,7 @@ export default function ProductDetail() {
   const [product, setProduct] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [activeImage, setActiveImage] = useState<string | null>(null);
-  const { Razorpay } = useRazorpay();
+  const { buy, state: checkoutState } = useProductCheckout("product_page");
 
   useEffect(() => {
     fetchProduct();
@@ -60,43 +61,15 @@ export default function ProductDetail() {
     setLoading(false);
   };
 
+  // Price is looked up and the payment verified on the server (/api/checkout) before anything is
+  // recorded – the order is written by the server, never from the browser.
   const handleCheckout = () => {
     if (!product) return;
-    
     if (product.price === 0) {
-      window.location.href = "/book-call";
+      requestBooking({ source: "product_page_custom" });
       return;
     }
-
-    const options = {
-      key: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_YourKeyGoesHere",
-      amount: (product.price * 100).toString(),
-      currency: "INR",
-      name: "HastagCreator",
-      description: `Purchase of ${product.title}`,
-      handler: async function (response: any) {
-         // Create Payment Log in Ledger
-         try {
-            await supabase.from('orders').insert({
-               product_id: product.id.length > 20 ? product.id : null, // Handle CSV fake ids
-               product_name: product.title,
-               amount: product.price,
-               payment_id: response.razorpay_payment_id
-            });
-         } catch (e) { console.error("Could not write order", e); }
-         
-         alert("Payment Successful! Order recorded.");
-      },
-      prefill: {
-        name: "Valued Client",
-        email: "customer@example.com",
-        contact: "9999999999",
-      },
-      theme: { color: "#2563EB" },
-    };
-
-    const rzp1 = new Razorpay(options as any);
-    rzp1.open();
+    buy({ id: product.id, title: product.title });
   };
 
   if (loading) {
@@ -189,14 +162,12 @@ export default function ProductDetail() {
                  </div>
                  
                  <div className="flex flex-col sm:flex-row gap-4 mt-auto">
-                    <button onClick={handleCheckout} className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground py-4 rounded-xl text-sm font-black shadow-xl shadow-primary/20 transition-all flex justify-center items-center gap-2 hover:-translate-y-1">
-                       <ShoppingCart size={18} /> Purchase Direct
+                    <button onClick={handleCheckout} disabled={checkoutState !== "idle"} className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground py-4 rounded-xl text-sm font-black shadow-xl shadow-primary/20 transition-all flex justify-center items-center gap-2 hover:-translate-y-1 disabled:opacity-60 disabled:hover:translate-y-0">
+                       <ShoppingCart size={18} /> {checkoutState === "verifying" ? "Confirming payment…" : checkoutState !== "idle" ? "Opening secure checkout…" : product.price > 0 ? "Purchase Direct" : "Enquire Now"}
                     </button>
-                    <a href="/book-call" className="flex-1">
-                       <button className="w-full bg-foreground hover:bg-foreground/90 text-background py-4 rounded-xl text-sm font-black transition-all flex justify-center items-center gap-2 hover:-translate-y-1 border border-border shadow-lg">
-                          <CalendarRange size={18} /> Schedule Consultation
-                       </button>
-                    </a>
+                    <button type="button" onClick={() => requestBooking({ source: "product_page_consult" })} className="flex-1 bg-foreground hover:bg-foreground/90 text-background py-4 rounded-xl text-sm font-black transition-all flex justify-center items-center gap-2 hover:-translate-y-1 border border-border shadow-lg">
+                       <CalendarRange size={18} /> Schedule Consultation
+                    </button>
                  </div>
               </div>
            </div>

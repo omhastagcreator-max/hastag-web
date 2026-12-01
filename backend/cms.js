@@ -187,3 +187,6 @@ export default async function handler(req, res) {
     return send(error.status || 500, { error: error.status ? error.message : 'Editor storage is unavailable. Check the server configuration.' });
   }
 }
+
+// Shared with backend/booking.js (same private Blob store / local .cms-data folder).
+export { store as privateStore };

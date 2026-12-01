@@ -1,9 +1,10 @@
 import { track, whatsappUrl } from "@/lib/track";
 import { useAuditCTA } from "./AuditCTA";
+import { NEW_SERVICE_PAGES } from "@/config/launch";
 
-const WA_TEXT = "Hi HastagCreator, I'd like sales-focused videos for my brand.";
+const WA_TEXT = "Hi HastagCreator, I'd like to know more about your video production and Meta Ads services.";
 
-/** Persistent bottom bar on mobile: left side jumps to the audit form, right side opens WhatsApp. */
+/** Persistent bottom bar on mobile: left side opens the ₹99 strategy-session questionnaire, right side opens WhatsApp. */
 export default function MobileStickyCTA() {
   const goToAudit = useAuditCTA();
 
@@ -19,10 +20,10 @@ export default function MobileStickyCTA() {
           className="flex-1 min-w-0 text-left min-h-[48px] flex flex-col justify-center"
         >
           <span className="text-[11px] font-black uppercase tracking-wider text-primary leading-tight">
-            Get your free video strategy
+            {NEW_SERVICE_PAGES ? "Book strategy session · ₹99" : "Get your free video strategy"}
           </span>
           <span className="text-[11px] text-muted-foreground leading-tight mt-0.5 truncate">
-            5 quick fields · No obligation
+            {NEW_SERVICE_PAGES ? "Reserve your slot · 60-second form" : "5 quick fields · No obligation"}
           </span>
         </button>
         <a

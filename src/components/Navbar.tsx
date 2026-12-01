@@ -18,11 +18,11 @@ export const defaultNavLinks: NavLink[] = [
   },
   { 
     label: "Performance Marketing", 
-    to: "/performance-marketing"
+    to: "/meta-ads"
   },
   { 
     label: "Influencer Marketing", 
-    to: "/influencer-ugc"
+    to: "/video-production"
   },
   { 
     label: "Careers", 

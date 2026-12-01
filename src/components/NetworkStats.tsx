@@ -1,102 +1,108 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Users, Star, Trophy, Globe, Mic, Smile, Radio } from "lucide-react";
+import { Users, Star, Trophy, Globe, Mic, Smile, Radio, CalendarClock, ArrowRight } from "lucide-react";
+import { BookSessionButton } from "@/components/site/primitives";
+import { ROUTES } from "@/config/launch";
 
-// Two-column layout: Google ranking proof on the left, experience + creator network on the right.
-// Every text here can also be changed in the website editor by clicking it.
-const network = [
-  { icon: Users, value: "20,000+", label: "Social media influencers", sub: "From all over India" },
-  { icon: Star, value: "511+", label: "Celebrities", sub: "Top tier talent" },
-  { icon: Trophy, value: "75", label: "IPL players", sub: "Sports icons" },
-  { icon: Mic, value: "All", label: "Top singers", sub: "Music industry leaders" },
-  { icon: Smile, value: "All", label: "Top comedians", sub: "Viral entertainers" },
-  { icon: Radio, value: "All", label: "Top podcasters", sub: "Voice of the youth" },
+// "11 Years of Experience" – redesigned (was a distorted two-column layout).
+// Same claims as before, nothing added. Every text can still be changed in the website editor.
+const stats = [
+  { icon: CalendarClock, value: "11", unit: "Years", label: "Of experience", sub: "Building brands with creators" },
+  { icon: Globe, value: "25", unit: "Crore", label: "Followers", sub: "Across 240+ social, meme & fan pages" },
+  { icon: Users, value: "20,000+", unit: "", label: "Social media influencers", sub: "From all over India" },
+  { icon: Star, value: "511+", unit: "", label: "Celebrities", sub: "Top-tier talent" },
+  { icon: Trophy, value: "75", unit: "", label: "IPL players", sub: "Sports icons" },
+];
+
+const talent = [
+  { icon: Mic, label: "Top singers", sub: "Music industry leaders" },
+  { icon: Smile, label: "Top comedians", sub: "Viral entertainers" },
+  { icon: Radio, label: "Top podcasters", sub: "Voice of the youth" },
 ];
 
 const NetworkStats = () => {
   return (
-    <section id="experience" className="py-16 md:py-24 bg-primary text-primary-foreground relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-1/3 -right-1/4 w-[60%] h-[80%] rounded-full bg-white/10 blur-3xl" />
-        <div className="absolute -bottom-1/3 -left-1/4 w-[60%] h-[80%] rounded-full bg-black/15 blur-3xl" />
-      </div>
+    <section id="experience" className="relative overflow-hidden bg-primary py-16 text-white md:py-24">
+      <div aria-hidden className="pointer-events-none absolute -right-32 -top-40 h-[480px] w-[480px] rounded-full bg-white/10 blur-3xl" />
 
-      <div className="container-main relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start [&>*]:min-w-0">
-          {/* LEFT: Google ranking proof */}
-          <motion.figure
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-5 lg:sticky lg:top-28 bg-white text-foreground rounded-2xl overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)]"
-          >
-            <div className="bg-secondary/80 border-b border-border px-4 py-3 flex items-center gap-3">
-              <div className="flex gap-1.5 shrink-0">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-                <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
+      <div className="container-main relative">
+        {/* Heading */}
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center rounded-full bg-white/15 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white ring-1 ring-white/20">
+            Get started with #Creator now
+          </span>
+          <h2 className="mt-5 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl">11 Years of Experience</h2>
+          <p className="mt-4 text-base text-white/80 md:text-lg">Our existing network, ready to put your brand in front of the right audience.</p>
+        </motion.div>
+
+        {/* Numbers – equal-height cards on every screen size */}
+        <div className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:grid-cols-3 md:gap-4 lg:grid-cols-5">
+          {stats.map((s, i) => (
+            <motion.div
+              key={s.label}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.05 }}
+              className={`flex h-full min-w-0 flex-col rounded-3xl bg-white/[0.09] p-5 ring-1 ring-white/15 md:p-6 ${i === 0 ? "col-span-2 md:col-span-1" : ""}`}
+            >
+              <s.icon className="h-6 w-6 text-white/80" strokeWidth={1.75} />
+              <div className="mt-6 flex items-baseline gap-1.5">
+                <span className="font-display text-4xl font-extrabold leading-none tracking-tight md:text-[2.75rem]">{s.value}</span>
+                {s.unit && <span className="font-display text-lg font-bold text-white/85">{s.unit}</span>}
               </div>
-              <span className="text-[11px] text-muted-foreground font-medium truncate">google.com/search?q=influencer+marketing+agency+in+mumbai</span>
-            </div>
-            <img
-              src="/google-ranking-mumbai.jpg"
-              alt="Hastag Creator ranked #1 on Google for 'influencer marketing agency in Mumbai'"
-              loading="lazy"
-              className="w-full h-auto"
-            />
-            <figcaption className="flex items-center gap-2 px-5 py-4 border-t border-border">
-              <div className="flex text-yellow-400">
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <Star key={s} className="w-4 h-4 fill-current" />
-                ))}
-              </div>
-              <span className="text-sm font-bold">5.0 (36)</span>
-              <span className="text-sm text-muted-foreground">· #1 in Mumbai</span>
-            </figcaption>
-          </motion.figure>
+              <div className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-white">{s.label}</div>
+              <div className="mt-1 text-xs leading-snug text-white/65">{s.sub}</div>
+            </motion.div>
+          ))}
+        </div>
 
-          {/* RIGHT: experience + network */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="lg:col-span-7 text-center lg:text-left"
-          >
-            <span className="inline-flex items-center bg-white/15 text-white text-[11px] md:text-xs font-black px-4 py-2 rounded-full uppercase tracking-[0.16em] border border-white/20 mb-5">
-              Get started with #Creator now
-            </span>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.05]">11 Years of Experience</h2>
-            <p className="text-lg md:text-xl italic text-white/85 mt-4">Our existing entire network is:</p>
-
-            <div className="mt-7 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md px-6 py-7 md:py-8 text-center">
-              <Globe className="w-9 h-9 mx-auto text-white" strokeWidth={1.5} />
-              <div className="mt-3 text-3xl md:text-4xl font-black tracking-tight">25 Crore Followers</div>
-              <p className="mt-2 text-sm md:text-base text-white/85">
-                Across our vast social, MEME, and fan page network spanning <b className="text-white">240+ elite pages</b>.
-              </p>
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4">
-              {network.map((n) => (
-                <div key={n.label} className="rounded-2xl bg-black/15 border border-white/10 px-3 py-5 md:py-6 text-center">
-                  <n.icon className="w-7 h-7 mx-auto text-white/90" strokeWidth={1.5} />
-                  <div className="mt-3 text-2xl md:text-3xl font-black leading-none">{n.value}</div>
-                  <div className="mt-2 text-[11px] md:text-xs font-black uppercase tracking-[0.12em]">{n.label}</div>
-                  <div className="mt-1 text-[11px] md:text-xs text-white/70">{n.sub}</div>
+        {/* Talent network + Google proof */}
+        <div className="mt-3 grid gap-3 md:mt-4 md:gap-4 lg:grid-cols-[1.6fr_1fr]">
+          <div className="rounded-3xl bg-black/15 p-5 ring-1 ring-white/10 md:p-6">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/60">Plus access to</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              {talent.map((t) => (
+                <div key={t.label} className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10">
+                    <t.icon className="h-5 w-5" strokeWidth={1.75} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold">{t.label}</div>
+                    <div className="text-xs text-white/65">{t.sub}</div>
+                  </div>
                 </div>
               ))}
             </div>
+          </div>
+          <figure className="flex items-center gap-4 rounded-3xl bg-white p-3 pr-5 text-foreground">
+            <img
+              src="/google-ranking-mumbai.jpg"
+              alt="HastagCreator ranked #1 on Google for 'influencer marketing agency in Mumbai'"
+              loading="lazy"
+              className="h-20 w-28 shrink-0 rounded-2xl object-cover object-left-top"
+            />
+            <figcaption className="min-w-0">
+              <div className="flex text-yellow-400" aria-label="5 out of 5 stars">
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <Star key={s} className="h-4 w-4 fill-current" />
+                ))}
+              </div>
+              <div className="mt-1 text-sm font-bold">5.0 (36) on Google</div>
+              <div className="text-xs text-muted-foreground">#1 for “influencer marketing agency in Mumbai”</div>
+            </figcaption>
+          </figure>
+        </div>
 
-            <div className="mt-8 flex justify-center lg:justify-start">
-              <Link
-                to="/portfolio"
-                className="inline-flex items-center justify-center bg-white text-primary px-8 md:px-10 py-4 md:py-5 rounded-full text-sm md:text-base font-black uppercase tracking-[0.14em] shadow-[0_10px_40px_-5px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform"
-              >
-                Check our portfolio (results)
-              </Link>
-            </div>
-          </motion.div>
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <BookSessionButton source="network_stats" variant="white" />
+          <Link
+            to={ROUTES.video}
+            onClick={() => window.scrollTo(0, 0)}
+            className="inline-flex min-h-[52px] items-center gap-2 rounded-full px-6 text-sm font-bold text-white ring-1 ring-white/30 transition hover:bg-white/10"
+          >
+            See our work <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>

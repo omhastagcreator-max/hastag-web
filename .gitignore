@@ -28,3 +28,10 @@ dist-ssr
 .env.*.local
 .cms-data/
 .vercel/
+
+# Secrets – never commit (Vercel holds the real values)
+.env
+.env.production
+
+# Local Claude Code preview config
+.claude/

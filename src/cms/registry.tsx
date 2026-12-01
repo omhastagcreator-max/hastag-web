@@ -39,11 +39,16 @@ import WebDevelopment from "@/pages/WebDevelopment";
 import PerformanceMarketing from "@/pages/PerformanceMarketing";
 import Careers from "@/pages/Careers";
 import InfluencerUGC from "@/pages/InfluencerUGC";
+import InfluencerUGCLegacy from "@/pages/InfluencerUGCLegacy";
+import PerformanceMarketingLegacy from "@/pages/PerformanceMarketingLegacy";
+import { NEW_SERVICE_PAGES } from "@/config/launch";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import Terms from "@/pages/Terms";
 import ProductDetail from "@/pages/ProductDetail";
+import BookSession from "@/pages/BookSession";
+import { HomeOfferings, HomeVideoPortfolio, HomeResults, HomeFinalCTA } from "@/components/landing/HomeSections";
 
-const LINK_HELP = "A page (/contact), a section on this page (#faq), #audit for the lead form, or a full URL.";
+const LINK_HELP = "A page (/contact), a section on this page (#faq), #book to open the ₹99 strategy-session questionnaire, or a full URL.";
 
 // ---------------------------------------------------------------------------
 // reusable field groups
@@ -428,11 +433,16 @@ const defs: SectionTypeDef[] = [
   legacy("page-portfolio", "Portfolio page content", Portfolio),
   legacy("page-services", "Services page content", Services),
   legacy("page-web-development", "Web development page content", WebDevelopment),
-  legacy("page-performance-marketing", "Performance marketing page content", PerformanceMarketing),
+  legacy("page-performance-marketing", NEW_SERVICE_PAGES ? "Meta Ads page content" : "Performance marketing page content", NEW_SERVICE_PAGES ? PerformanceMarketing : PerformanceMarketingLegacy),
   legacy("page-careers", "Careers page content", Careers),
-  legacy("page-influencer-ugc", "Influencer / UGC page content", InfluencerUGC),
+  legacy("page-influencer-ugc", NEW_SERVICE_PAGES ? "Video production page content" : "Influencer / UGC page content", NEW_SERVICE_PAGES ? InfluencerUGC : InfluencerUGCLegacy),
   legacy("page-privacy", "Privacy policy content", PrivacyPolicy),
   legacy("page-terms", "Terms & conditions content", Terms),
+  legacy("page-book-session", "₹99 strategy session booking page", BookSession, "The strategy-session questionnaire and ₹99 booking, as a full page."),
+  legacy("home-offerings", "Our two offerings (video + Meta Ads)", HomeOfferings),
+  legacy("video-portfolio", "Video portfolio (Video Library sheet)", HomeVideoPortfolio, "Real client videos from src/data/videoLibrary.ts, with a tab per format."),
+  legacy("home-results", "Results summary (Meta Ads case study)", HomeResults, "KPIs from src/data/caseStudies.ts – linked to the full case study on /meta-ads."),
+  legacy("booking-cta", "Book strategy session CTA (₹99)", HomeFinalCTA),
   legacy("page-product", "Product details", ProductDetail, "The product page layout (title, gallery, price, checkout). Uses the product from the URL."),
 
   // ----- video-first blocks -----
@@ -511,8 +521,8 @@ const defs: SectionTypeDef[] = [
       layout: "carousel",
       columns: 4,
       showFilters: true,
-      buttonLabel: "See all UGC & influencer work",
-      buttonLink: "/influencer-ugc",
+      buttonLabel: "See all our video work",
+      buttonLink: "/video-production",
     },
     component: B.VideoShowcase,
   },

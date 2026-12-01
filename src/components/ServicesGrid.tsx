@@ -5,6 +5,7 @@ import { Layers, MousePointerClick, Zap, MessageSquare, Video, Mic, LayoutGrid }
 import { Link } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import { useBooking } from "./BookingProvider";
+import { useProductCheckout } from "@/lib/useProductCheckout";
 
 const fallbackServices = [
   {
@@ -80,6 +81,7 @@ type ServiceItem = {
 const ServicesGrid = ({ filterKeyword, title, subtitle }: { filterKeyword?: string, title?: string, subtitle?: string }) => {
   const [products, setProducts] = useState<ServiceItem[]>(fallbackServices);
   const { openBooking } = useBooking();
+  const { buy, busyId } = useProductCheckout("services_grid_quick_buy");
 
   useEffect(() => {
     fetchProducts();
@@ -122,49 +124,14 @@ const ServicesGrid = ({ filterKeyword, title, subtitle }: { filterKeyword?: stri
     }
   };
 
-  const loadRazorpay = () => {
-    return new Promise((resolve) => {
-      const script = document.createElement("script");
-      script.src = "https://checkout.razorpay.com/v1/checkout.js";
-      script.onload = () => resolve(true);
-      script.onerror = () => resolve(false);
-      document.body.appendChild(script);
-    });
-  };
-
-  const handleCheckout = async (p: any) => {
-    if (p.price === 0) {
-      openBooking();
+  // Price is looked up and payment verified on the server (/api/checkout). Custom-priced items
+  // and the built-in fallback cards (no product id in the database) go to the strategy session.
+  const handleCheckout = (p: ServiceItem) => {
+    if (p.price === 0 || String(p.id).startsWith("fallback-")) {
+      openBooking({ source: "services_grid_custom" });
       return;
     }
-
-    const isLoaded = await loadRazorpay();
-    if (!isLoaded) {
-      alert("Razorpay SDK failed to load. Check your connection.");
-      return;
-    }
-
-    const options = {
-      key: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_YourKeyGoesHere",
-      amount: (p.price * 100).toString(),
-      currency: "INR",
-      name: "HastagCreator",
-      description: `Purchase of ${p.title}`,
-      handler: function (response: any) {
-        alert("Payment Successful! Mock Ref: " + response.razorpay_payment_id);
-      },
-      prefill: {
-        name: "Acme Corp",
-        email: "customer@example.com",
-        contact: "9999999999",
-      },
-      theme: {
-        color: "#2563EB",
-      },
-    };
-
-    const rzp1 = new (window as any).Razorpay(options as any);
-    rzp1.open();
+    buy({ id: String(p.id), title: p.title });
   };
 
   return (
@@ -235,8 +202,8 @@ const ServicesGrid = ({ filterKeyword, title, subtitle }: { filterKeyword?: stri
                         View Details
                       </button>
                     </Link>
-                    <button onClick={() => handleCheckout(service)} className="w-full bg-primary hover:bg-primary-hover text-white py-2 rounded-lg text-xs font-black transition-colors shadow-md">
-                      Quick Buy
+                    <button onClick={() => handleCheckout(service)} disabled={busyId !== null} aria-busy={busyId === service.id} className="w-full bg-primary hover:bg-primary-hover text-white py-2 rounded-lg text-xs font-black transition-colors shadow-md disabled:opacity-60">
+                      {busyId === service.id ? "Opening…" : service.price > 0 ? "Quick Buy" : "Enquire"}
                     </button>
                   </div>
                 </div>

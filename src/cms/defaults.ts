@@ -2,6 +2,7 @@ import { HERO_REELS } from "./heroReels";
 import { createSection } from "./registry";
 import type { CmsDoc, PageDoc, SectionInstance, ThemeDoc } from "./types";
 import { FOOTER_SLUG, HEADER_SLUG, PRODUCT_SLUG, THEME_SLUG } from "./types";
+import { FREE_CTA_LABEL, NEW_SERVICE_PAGES as ON, ROUTES } from "@/config/launch";
 
 /**
  * Built-in content = exactly what the site looked like before the editor.
@@ -20,15 +21,37 @@ const page = (slug: string, title: string, sections: SectionInstance[], seo: Pag
 });
 
 export const BUILTIN_PAGES: Record<string, PageDoc> = {
-  // Home = ~80% sales-focused video, ~20% performance marketing.
-  // The previous (ads-led) homepage sections are kept below, hidden – turn any back on with the eye icon.
+  // Home = the two offerings (Video Production + Meta Ads Management), every section leading to the ₹99 strategy session.
+  // Sections replaced in Dec 2026 are kept below, hidden – turn any back on with the eye icon in /admin/editor.
   home: page(
     "home",
     "Home",
     [
-      s("home-video-hero", "video-hero", { settings: { source: "manual", videos: HERO_REELS } }),
+      // 1. Hero
+      s("home-video-hero", "video-hero", {
+        settings: {
+          source: "manual",
+          videos: HERO_REELS,
+          eyebrow: "Video production + Meta Ads for D2C brands",
+          heading: "Videos that sell.",
+          highlight: "Ads that scale them.",
+          subheading:
+            "We create UGC, studio and influencer videos – and run them as Meta Ads built for profitable growth. One team, from the first frame to the final sale.",
+          buttons: [
+            ON ? { label: "Book Your Strategy Session · ₹99", link: "#book", style: "primary" } : { label: FREE_CTA_LABEL, link: "#audit", style: "primary" },
+            { label: "See our video work", link: "#work", style: "outline" },
+          ],
+          stats: [
+            { value: "11 yrs", label: "Experience" },
+            { value: "20,000+", label: "Creator network" },
+            { value: "5.0★", label: "Google (36 reviews)" },
+          ],
+        },
+      }),
       s("home-trusted-brands", "trusted-brands"),
-      s("home-video-showcase", "video-showcase", { advanced: { anchorId: "work" } }),
+      // 2. Agency intro – the two offerings
+      s("home-offerings", "home-offerings"),
+      // 3. Video production preview
       s("home-video-formats", "features", {
         name: "Video formats",
         advanced: { anchorId: "video-formats" },
@@ -37,9 +60,9 @@ export const BUILTIN_PAGES: Record<string, PageDoc> = {
           subheading: "Pick the format that fits your product and budget – every video is scripted for buyers and built to run as an ad.",
           headingAlign: "center",
           items: [
-            { icon: "Users", title: "Home Style UGC", text: "Real people using your product at home. Native, trustworthy videos that feel like a recommendation, not an ad – and turn viewers into buyers.", linkLabel: "See UGC videos", link: "/influencer-ugc" },
-            { icon: "Camera", title: "Studio Shoot", text: "Clean, premium product videos shot in our studio. Show every detail, answer objections and close the sale – perfect for ads and product pages.", linkLabel: "See studio videos", link: "/influencer-ugc" },
-            { icon: "Megaphone", title: "Influencer Reels", text: "Creators from our network of 20,000+ influencers selling your product to audiences who already trust them – with a clear call to buy.", linkLabel: "See influencer reels", link: "/influencer-ugc" },
+            { icon: "Users", title: "Home Style UGC", text: "Real people using your product at home. Native, trustworthy videos that feel like a recommendation, not an ad.", linkLabel: "See UGC videos", link: ROUTES.videoSection("home-ugc") },
+            { icon: "Camera", title: "Studio Shoot", text: "Clean, premium product videos shot in our studio. Show every detail, answer objections and position your brand as premium.", linkLabel: "See studio videos", link: ROUTES.videoSection("studio-shoot") },
+            { icon: "Megaphone", title: "Influencer Videos", text: "Creators from our network of 20,000+ influencers introducing your product to audiences who already trust them.", linkLabel: "See influencer videos", link: ROUTES.videoSection("influencer-videos") },
           ],
           columns: 3,
           columnsTablet: 1,
@@ -48,18 +71,60 @@ export const BUILTIN_PAGES: Record<string, PageDoc> = {
           itemAlign: "left",
         },
       }),
-      s("home-video-sales-proof", "video-sales-proof", { advanced: { anchorId: "video-results" } }),
-      s("home-video-process", "features", {
-        name: "Video process",
+      // 4. Real portfolio (Video Library sheet)
+      s("home-video-portfolio", "video-portfolio"),
+      // 5. Meta Ads preview
+      s("home-performance", "image-with-text", {
+        name: "Meta Ads preview",
+        advanced: { anchorId: "meta-ads" },
         settings: {
-          heading: "How we make videos that sell",
-          subheading: "Built around purchases, not views – every round of videos is improved with real sales data.",
+          eyebrow: "Meta Ads management",
+          heading: "Stop spending on ads. Start building a predictable revenue engine.",
+          text: "<p>Great videos only make money when they reach the right buyers. Our performance team plans, launches and optimises your Facebook &amp; Instagram ads – and scales what's profitable.</p><ul><li>Strategy, campaign structure and audience research</li><li>Structured creative testing with our own UGC &amp; video</li><li>Budget optimisation, retargeting and scaling</li><li>Pixel, Conversions API and transparent reporting</li></ul>",
+          image: "/google-search-meta-andromeda.jpg",
+          imagePosition: "right",
+          ratio: "auto",
+          buttonLabel: "Explore Meta Ads management",
+          buttonLink: ROUTES.meta,
+          buttonStyle: "dark",
+        },
+      }),
+      // 6. Results
+      s("home-results", "home-results"),
+      // 7. Why brands choose us (credibility + the redesigned "11 Years" section)
+      s("home-why", "features", {
+        name: "Why brands choose us",
+        settings: {
+          heading: "Why brands choose HastagCreator",
+          subheading: "Creative and performance under one roof – focused on business outcomes, not views.",
           headingAlign: "center",
           items: [
-            { icon: "Search", title: "1. Buyer research", text: "Who buys, why they buy and what stops them – from your reviews, competitors and ad data." },
-            { icon: "Lightbulb", title: "2. Sales scripts", text: "Hooks, proof and offer written to drive a purchase. You approve every script before we shoot." },
-            { icon: "Camera", title: "3. Shoot", text: "Home style UGC, studio shoot or influencer reel – whichever sells your product best." },
-            { icon: "TrendingUp", title: "4. Test & scale", text: "Multiple versions run as ads. We keep the ones that bring orders and drop the rest." },
+            { icon: "Target", title: "Strategy first", text: "We start with your buyer, your margins and your goals – then decide what to make and where to run it." },
+            { icon: "Camera", title: "Content and ads, one team", text: "The people scripting your videos work next to the people running your ads." },
+            { icon: "TrendingUp", title: "Judged on sales", text: "Purchases, cost per purchase and ROAS – not likes and views." },
+            { icon: "Users", title: "A creator network ready to go", text: "20,000+ influencers, 511+ celebrities and 75 IPL players in our existing network." },
+          ],
+          columns: 4,
+          columnsTablet: 2,
+          columnsMobile: 1,
+          cards: true,
+          itemAlign: "left",
+          compact: true,
+        },
+      }),
+      s("home-network-stats", "network-stats"),
+      // 8. Working process
+      s("home-video-process", "features", {
+        name: "Working process",
+        settings: {
+          heading: "How we work with you",
+          subheading: "From your first strategy session to ads that keep improving.",
+          headingAlign: "center",
+          items: [
+            { icon: "Search", title: "1. Strategy session", text: "We learn your product, audience, numbers and goals – and recommend the right mix." },
+            { icon: "Lightbulb", title: "2. Concepts & scripts", text: "Hooks, angles and scripts built for buyers. You approve every script before we shoot." },
+            { icon: "Camera", title: "3. Produce & launch", text: "UGC, studio or influencer videos produced and launched as structured Meta Ads tests." },
+            { icon: "TrendingUp", title: "4. Optimise & scale", text: "Daily monitoring, weekly reviews – we scale the winners and replace what doesn't sell." },
           ],
           columns: 4,
           columnsTablet: 2,
@@ -69,26 +134,15 @@ export const BUILTIN_PAGES: Record<string, PageDoc> = {
           compact: true,
         },
       }),
-      s("home-network-stats", "network-stats"),
+      // 9. Client proof – real WhatsApp screenshots
       s("home-whatsapp-testimonials", "whatsapp-testimonials"),
-      s("home-performance", "image-with-text", {
-        name: "Performance marketing (20%)",
-        settings: {
-          eyebrow: "Plus performance marketing",
-          heading: "We don't stop at the video – we run it to sell",
-          text: "<p>A great video only makes money when it reaches the right buyers. Our performance team launches your videos as Meta and Google ads, tests hooks and audiences, and scales the winners while tracking ROAS, CAC and margins.</p><ul><li>Meta (Facebook &amp; Instagram) and Google ads management</li><li>Every video tested for orders, not views</li><li>Landing pages and conversion optimisation</li></ul>",
-          image: "/google-search-meta-andromeda.jpg",
-          imagePosition: "right",
-          ratio: "auto",
-          buttonLabel: "Explore performance marketing",
-          buttonLink: "/performance-marketing",
-          buttonStyle: "dark",
-        },
-      }),
-      s("home-dashboard-results", "dashboard-results"),
       s("home-pricing", "pricing"),
-      s("home-google-reviews", "google-reviews"),
+      // 10. Book your strategy session
+      // ₹99 booking CTA – shown once the new pages launch; until then the free strategy form below is used.
+      s("home-booking-cta", "booking-cta", { enabled: ON, advanced: { anchorId: "book" } }),
       s("home-lead-form", "lead-form", {
+        enabled: !ON,
+        name: ON ? "Old free-strategy form (replaced by ₹99 booking)" : "Free video strategy form",
         settings: {
           formId: "audit-form",
           location: "home_video_form",
@@ -101,17 +155,21 @@ export const BUILTIN_PAGES: Record<string, PageDoc> = {
         settings: {
           heading: "Frequently Asked Questions",
           items: [
-            { q: "What kind of videos do you make?", a: "Three formats: Home Style UGC (real people using your product at home), Studio Shoots (premium product videos from our studio) and Influencer Reels (creators from our network). All of them are made to sell, not just to get views." },
-            { q: "How are your videos different from a normal video agency?", a: "Most agencies chase views, likes and trends. We write every video for a buyer – hook, proof, offer and call to action – then test it as an ad and judge it by orders, revenue and ROAS." },
+            ...(ON ? [{ q: "What does the ₹99 strategy session include?", a: "A 1-on-1 call with a strategist who has reviewed your answers beforehand. You'll get a clear recommendation on video formats, Meta Ads approach and budget for your brand. The ₹99 is a reservation fee for your slot – it is not the price of our services." }] : []),
+            { q: "What kind of videos do you make?", a: "Three formats: Home Style UGC (real people using your product at home), Studio Shoots (premium product videos) and Influencer Videos (creators from our network). All of them are made to sell, not just to get views." },
+            { q: "Do you also run the ads?", a: "Yes. Our performance team manages Meta (Facebook & Instagram) ads end to end – strategy, creative testing, budget optimisation, retargeting, tracking and reporting." },
             { q: "Do you provide creators and influencers?", a: "Yes. We work with a network of 20,000+ influencers across India and handle the brief, scripts, shoot coordination and editing." },
-            { q: "Do you also run the ads?", a: "Yes. Our performance marketing team manages Meta and Google ads, tests your videos and scales the ones that bring sales." },
             { q: "How much does it cost?", a: "UGC video production is ₹65,000 for 10 studio quality videos (₹6,500/video), or 30 home style videos at ₹2,600/video. Meta ads management is ₹42,465/month (₹35,271/month with our videos). Our Quick Scale Starter bundle is ₹64,999 one-time. See the pricing section for combos." },
-            { q: "How long does a video project take?", a: "It depends on the format and number of videos. We'll share a clear timeline after understanding your brief." },
+            { q: "How long does a video project take?", a: "It depends on the format and number of videos. We'll share a clear timeline in your strategy session." },
           ],
         },
       }),
 
-      // ---- previous homepage sections (hidden, content kept) ----
+      // ---- replaced / older homepage sections (hidden, content kept) ----
+      s("home-video-showcase", "video-showcase", { enabled: false, name: "Old video showcase (/admin videos)" }),
+      s("home-video-sales-proof", "video-sales-proof", { enabled: false }),
+      s("home-dashboard-results", "dashboard-results", { enabled: false }),
+      s("home-google-reviews", "google-reviews", { enabled: false, name: "Google reviews (verify quotes before re-enabling)" }),
       s("home-hero", "hero", { enabled: false, name: "Old hero (ads-focused)" }),
       s("home-perf-glimpse", "perf-glimpse", { enabled: false }),
       s("home-influencer-glimpse", "influencer-glimpse", { enabled: false }),
@@ -122,18 +180,29 @@ export const BUILTIN_PAGES: Record<string, PageDoc> = {
       s("home-final-cta", "final-cta", { enabled: false }),
     ],
     {
-      title: "HastagCreator | Sales-Focused Video Ads – UGC, Studio Shoots & Influencer Reels",
+      title: "HastagCreator | Video Production & Meta Ads Agency for D2C Brands",
       description:
-        "HastagCreator makes sales-focused videos for D2C brands – Home Style UGC, Studio Shoots and Influencer Reels – scripted for buyers, run as Meta & Google ads and judged on orders, not views.",
+        `HastagCreator creates UGC, studio and influencer videos and runs them as Meta Ads for D2C brands, e-commerce and Shopify stores.${ON ? " Book a ₹99 strategy session." : ""}`,
     },
   ),
   contact: page("contact", "Contact", [s("contact-body", "page-contact")]),
   portfolio: page("portfolio", "Portfolio", [s("portfolio-body", "page-portfolio")]),
   services: page("services", "Services", [s("services-body", "page-services")]),
   "web-development": page("web-development", "Web Development", [s("webdev-body", "page-web-development")]),
-  "performance-marketing": page("performance-marketing", "Performance Marketing", [s("perf-body", "page-performance-marketing")]),
+  "performance-marketing": page("performance-marketing", "Performance Marketing", [s("perf-body", "page-performance-marketing")], ON ? { title: "Meta Ads Management for D2C & E-commerce Brands | HastagCreator", description: "Performance-focused Meta Ads management: creative testing, budget optimisation, retargeting and CAPI tracking. See real results and book a ₹99 strategy session." } : {}),
+  // New pages – only routable once NEW_SERVICE_PAGES is on (src/config/launch.ts).
+  ...(ON ? {"meta-ads": page("meta-ads", "Meta Ads", [s("meta-ads-body", "page-performance-marketing")], { title: "Meta Ads Management for D2C & E-commerce Brands | HastagCreator", description: "Performance-focused Meta Ads management: creative testing, budget optimisation, retargeting and CAPI tracking. See real results and book a ₹99 strategy session." }) } : {}),
   careers: page("careers", "Careers", [s("careers-body", "page-careers")]),
-  "influencer-ugc": page("influencer-ugc", "Influencer & UGC", [s("ugc-body", "page-influencer-ugc")]),
+  "influencer-ugc": page("influencer-ugc", "Influencer & UGC", [s("ugc-body", "page-influencer-ugc")], ON ? { title: "Video Production for Brands – UGC, Studio Shoots & Influencer Videos | HastagCreator", description: "Home style UGC, professional studio shoots and influencer videos that build trust and drive sales. See 22 real brand videos and book a ₹99 strategy session." } : {}),
+  ...(ON ? {"video-production": page("video-production", "Video Production", [s("video-production-body", "page-influencer-ugc")], { title: "Video Production for Brands – UGC, Studio Shoots & Influencer Videos | HastagCreator", description: "Home style UGC, professional studio shoots and influencer videos that build trust and drive sales. See 22 real brand videos and book a ₹99 strategy session." }) } : {}),
+  ...(ON
+    ? {
+      "book-session": page("book-session", "Book a Strategy Session", [s("book-session-body", "page-book-session")], {
+    title: "Book Your Strategy Session – ₹99 | HastagCreator",
+    description: "Answer a few quick questions and reserve a 1-on-1 strategy session for video production and Meta Ads. ₹99 reservation fee.",
+  })
+      }
+    : {}),
   "privacy-policy": page("privacy-policy", "Privacy Policy", [s("privacy-body", "page-privacy")]),
   "terms-and-conditions": page("terms-and-conditions", "Terms & Conditions", [s("terms-body", "page-terms")]),
   [PRODUCT_SLUG]: {
@@ -154,18 +223,44 @@ export const BUILTIN_HEADER: PageDoc = {
     s("header-main", "header", {
       settings: {
         topBarEnabled: true,
-        topBarText: "HastagCreator · Sales-Focused Video Ads · Home Style UGC · Studio Shoots · Influencer Reels",
-        topBarMobileText: "#Creator · Videos That Sell",
-        links: [
-          { label: "Our Work", to: "/#work" },
-          { label: "Results", to: "/#video-results" },
-          { label: "Pricing", to: "/#pricing" },
-          { label: "UGC & Influencers", to: "/influencer-ugc" },
-          { label: "Performance Marketing", to: "/performance-marketing" },
-        ],
-        ctaEnabled: true,
-        ctaLabel: "Get Video Strategy →",
-        mobileCtaLabel: "Get My Free Video Strategy →",
+        ...(ON
+          ? {
+              topBarText: "HastagCreator · Video Production & Meta Ads for D2C Brands · Reserve a strategy session for ₹99",
+              topBarMobileText: "#Creator · Videos & Meta Ads",
+              links: [
+                {
+                  label: "Video Production",
+                  to: "/video-production",
+                  dropdown: [
+                    { label: "Home Style UGC", to: "/video-production#home-ugc" },
+                    { label: "Studio Shoots", to: "/video-production#studio-shoot" },
+                    { label: "Influencer Videos", to: "/video-production#influencer-videos" },
+                  ],
+                },
+                { label: "Meta Ads", to: "/meta-ads" },
+                { label: "Our Work", to: "/#work" },
+                { label: "Results", to: "/meta-ads#results" },
+                { label: "Pricing", to: "/#pricing" },
+              ],
+              ctaEnabled: true,
+              ctaLabel: "Book Strategy Session · ₹99",
+              mobileCtaLabel: "Book Your Strategy Session · ₹99",
+            }
+          : {
+              // Menu as it was before the redesign (Results now points at the homepage results section)
+              topBarText: "HastagCreator · Sales-Focused Video Ads · Home Style UGC · Studio Shoots · Influencer Reels",
+              topBarMobileText: "#Creator · Videos That Sell",
+              links: [
+                { label: "Our Work", to: "/#work" },
+                { label: "Results", to: "/#results" },
+                { label: "Pricing", to: "/#pricing" },
+                { label: "UGC & Influencers", to: "/influencer-ugc" },
+                { label: "Performance Marketing", to: "/performance-marketing" },
+              ],
+              ctaEnabled: true,
+              ctaLabel: "Get Video Strategy →",
+              mobileCtaLabel: "Get My Free Video Strategy →",
+            }),
         ctaLink: "",
       },
     }),
@@ -181,24 +276,39 @@ export const BUILTIN_FOOTER: PageDoc = {
     s("footer-main", "footer", {
       settings: {
         about:
-          "India-based studio making sales-focused videos for D2C brands – Home Style UGC, Studio Shoots and Influencer Reels – backed by performance marketing that turns videos into orders.",
+          ON
+            ? "Video production and Meta Ads management for D2C brands, e-commerce and growing businesses – Home Style UGC, Studio Shoots and Influencer Videos, run as ads built for profitable growth."
+            : "India-based studio making sales-focused videos for D2C brands – Home Style UGC, Studio Shoots and Influencer Reels – backed by performance marketing that turns videos into orders.",
         columns: [
-          {
-            title: "Video",
-            links: [
-              { label: "Home Style UGC", to: "/#video-formats" },
-              { label: "Studio Shoot", to: "/#video-formats" },
-              { label: "Influencer Reels", to: "/#video-formats" },
-              { label: "Our Work", to: "/#work" },
-              { label: "Results", to: "/#video-results" },
-              { label: "Pricing", to: "/#pricing" },
-            ],
-          },
+          ON
+            ? {
+                title: "Services",
+                links: [
+                  { label: "Video Production", to: "/video-production" },
+                  { label: "Home Style UGC", to: "/video-production#home-ugc" },
+                  { label: "Studio Shoots", to: "/video-production#studio-shoot" },
+                  { label: "Influencer Videos", to: "/video-production#influencer-videos" },
+                  { label: "Meta Ads Management", to: "/meta-ads" },
+                  { label: "Results", to: "/meta-ads#results" },
+                  { label: "Book a Strategy Session", to: "/book-session" },
+                ],
+              }
+            : {
+                title: "Video",
+                links: [
+                  { label: "Home Style UGC", to: "/#video-formats" },
+                  { label: "Studio Shoot", to: "/#video-formats" },
+                  { label: "Influencer Reels", to: "/#video-formats" },
+                  { label: "Our Work", to: "/#work" },
+                  { label: "Results", to: "/#results" },
+                  { label: "Pricing", to: "/#pricing" },
+                ],
+              },
           {
             title: "Company",
             links: [
               { label: "Home", to: "/" },
-              { label: "Performance Marketing", to: "/performance-marketing" },
+              ...(ON ? [{ label: "Our Work", to: "/#work" }, { label: "Pricing", to: "/#pricing" }] : [{ label: "Performance Marketing", to: "/performance-marketing" }]),
               { label: "Web Development", to: "/web-development" },
               { label: "Portfolio", to: "/portfolio" },
               { label: "Careers", to: "/careers" },

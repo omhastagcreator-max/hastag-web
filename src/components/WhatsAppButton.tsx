@@ -12,7 +12,7 @@ const WhatsAppButton = () => {
   }, []);
 
   // Desktop only – on mobile the sticky bottom bar (MobileStickyCTA) carries WhatsApp.
-  const whatsappUrl = buildWhatsappUrl("Hi HastagCreator, I'd like sales-focused videos for my brand.");
+  const whatsappUrl = buildWhatsappUrl("Hi HastagCreator, I'd like to know more about your video production and Meta Ads services.");
 
   return (
     <AnimatePresence>
