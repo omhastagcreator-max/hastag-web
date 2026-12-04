@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Play, Volume2, VolumeX, X } from "lucide-react";
+import { Instagram, Play, Volume2, VolumeX, X } from "lucide-react";
 import type { LibraryVideo } from "@/data/videoLibrary";
 import { VIDEO_GROUPS } from "@/lib/videoCategories";
 import { reportVisibility, setActiveVideo, unregister, useActiveVideo } from "@/lib/videoPlayback";
@@ -32,6 +32,9 @@ function embedUrl(id: string, mode: "preview" | "play") {
   return `https://www.youtube-nocookie.com/embed/${id}?${params}`;
 }
 
+/** Instagram's own embed player (no muted autoplay or JS API, so Instagram reels only load on tap). */
+const instagramEmbed = (id: string) => `https://www.instagram.com/reel/${id}/embed/`;
+
 export interface YouTubeReelProps {
   video: LibraryVideo;
   /** Join the page-wide muted auto-preview (first visible reel plays silently). */
@@ -56,12 +59,14 @@ export default function YouTubeReel({ video, autoPreview = false, showCategory =
   const [loadedMode, setLoadedMode] = useState<string | null>(null);
   const loaded = !!mode && loadedMode === mode;
   const [muted, setMuted] = useState(true);
+  const isInstagram = video.platform === "instagram";
+  const canPreview = autoPreview && !isInstagram;
 
   // Register with the coordinator so it knows when this reel is on screen.
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([entry]) => reportVisibility(key, el, entry.intersectionRatio >= 0.7, autoPreview), {
+    const io = new IntersectionObserver(([entry]) => reportVisibility(key, el, entry.intersectionRatio >= 0.7, canPreview), {
       threshold: [0, 0.7, 1],
     });
     io.observe(el);
@@ -69,7 +74,7 @@ export default function YouTubeReel({ video, autoPreview = false, showCategory =
       io.disconnect();
       unregister(key);
     };
-  }, [key, autoPreview]);
+  }, [key, canPreview]);
 
   // Reset per-iframe state whenever the iframe is (re)created.
   useEffect(() => {
@@ -128,7 +133,14 @@ export default function YouTubeReel({ video, autoPreview = false, showCategory =
         className,
       )}
     >
-      {/* Thumbnail – always present underneath, so there's never a black flash */}
+      {/* Thumbnail – always present underneath, so there's never a black flash.
+          Instagram has no stable public thumbnail URL, so its reels get a branded cover. */}
+      {isInstagram ? (
+        <div aria-hidden className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#feda75] via-[#d62976] to-[#4f5bd5]">
+          <Instagram className="h-10 w-10 text-white/90" strokeWidth={1.5} />
+          <span className="mt-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white/85">Instagram reel</span>
+        </div>
+      ) : (
       <img
         src={thumb(video.id, thumbFallback)}
         onError={() => setThumbFallback(true)}
@@ -137,8 +149,22 @@ export default function YouTubeReel({ video, autoPreview = false, showCategory =
         decoding="async"
         className={cn("absolute inset-0 h-full w-full object-cover transition-transform duration-700", !mode && "group-hover:scale-[1.04]")}
       />
+      )}
 
-      {mode && (
+      {mode && isInstagram && (
+        <iframe
+          key="ig"
+          src={instagramEmbed(video.id)}
+          title={label}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          scrolling="no"
+          onLoad={() => setLoadedMode(mode)}
+          className={cn("absolute inset-0 h-full w-full border-0 bg-white transition-opacity duration-500", loaded ? "opacity-100" : "opacity-0")}
+        />
+      )}
+
+      {mode && !isInstagram && (
         <iframe
           ref={frameRef}
           key={mode}
@@ -173,6 +199,7 @@ export default function YouTubeReel({ video, autoPreview = false, showCategory =
       {/* Playing: visible sound + close controls (YouTube's own controls stay usable) */}
       {mode === "play" && (
         <div className="absolute top-2.5 right-2.5 z-20 flex gap-1.5">
+          {!isInstagram && (
           <button
             type="button"
             onClick={toggleMute}
@@ -185,6 +212,7 @@ export default function YouTubeReel({ video, autoPreview = false, showCategory =
             {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
             {muted && <span>Tap for sound</span>}
           </button>
+          )}
           <button
             type="button"
             onClick={() => setActiveVideo(null)}

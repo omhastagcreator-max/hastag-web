@@ -64,6 +64,10 @@ export const META_CASE_STUDY: CaseStudy = {
   ],
 };
 
+/** The whole case study window: first Ads Manager start date → last Ads Manager end date. */
+export const MEASUREMENT_PERIOD = { start: "Oct 26, 2025", end: "Feb 24, 2026" };
+export const measurementPeriod = `${MEASUREMENT_PERIOD.start} – ${MEASUREMENT_PERIOD.end}`;
+
 export const inr = (n: number, opts: { decimals?: boolean } = {}) =>
   "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: opts.decimals ? 2 : 0, minimumFractionDigits: 0 });
 

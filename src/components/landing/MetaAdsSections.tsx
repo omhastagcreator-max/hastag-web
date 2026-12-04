@@ -31,7 +31,7 @@ import {
   BadgeCheck,
   Coins,
 } from "lucide-react";
-import { META_CASE_STUDY, inr, inrShort } from "@/data/caseStudies";
+import { META_CASE_STUDY, inr, inrShort, measurementPeriod } from "@/data/caseStudies";
 import { BookSessionButton, Eyebrow, FeatureCard, FinalBookingCTA, LinkButton, Reveal, Section, SectionHeader, usePageViewEvent } from "@/components/site/primitives";
 import { useIsPreview } from "@/cms/ChromeContext";
 import { cn } from "@/lib/utils";
@@ -320,7 +320,7 @@ export function MetaResults() {
     { label: "Ad spend", value: `${inr(first.spend)} → ${inr(latest.spend)} per period` },
     { label: "Revenue from Meta Ads", value: cs.adRevenue },
     { label: "Purchase ROAS (Ads Manager average)", value: `${first.avgRoas.toFixed(2)}x → ${latest.avgRoas.toFixed(2)}x` },
-    { label: "Measurement period", value: `${first.label.split(" – ")[0]}, 2025 – ${latest.label.split(" – ")[1]}` },
+    { label: "Measurement period", value: measurementPeriod },
   ];
 
   return (

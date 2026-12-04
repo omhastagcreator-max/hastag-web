@@ -1,17 +1,18 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Users, Star, Trophy, Globe, Mic, Smile, Radio, CalendarClock, ArrowRight } from "lucide-react";
+import { Users, Star, Trophy, Globe, Mic, Smile, Radio, CalendarClock, ArrowRight, Clapperboard } from "lucide-react";
 import { BookSessionButton } from "@/components/site/primitives";
 import { ROUTES } from "@/config/launch";
 
 // "11 Years of Experience" – redesigned (was a distorted two-column layout).
-// Same claims as before, nothing added. Every text can still be changed in the website editor.
+// Figures as supplied by the HastagCreator team (Dec 2026).
 const stats = [
-  { icon: CalendarClock, value: "11", unit: "Years", label: "Of experience", sub: "Building brands with creators" },
-  { icon: Globe, value: "25", unit: "Crore", label: "Followers", sub: "Across 240+ social, meme & fan pages" },
+  { icon: CalendarClock, value: "11.9", unit: "Years", label: "Of experience", sub: "Building brands with creators" },
+  { icon: Globe, value: "31", unit: "Crore", label: "Followers", sub: "Across 240+ social, meme & fan pages" },
   { icon: Users, value: "20,000+", unit: "", label: "Social media influencers", sub: "From all over India" },
   { icon: Star, value: "511+", unit: "", label: "Celebrities", sub: "Top-tier talent" },
   { icon: Trophy, value: "75", unit: "", label: "IPL players", sub: "Sports icons" },
+  { icon: Clapperboard, value: "1,000", unit: "", label: "In-house UGC creators", sub: "Ready to shoot for your brand" },
 ];
 
 const talent = [
@@ -31,12 +32,12 @@ const NetworkStats = () => {
           <span className="inline-flex items-center rounded-full bg-white/15 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white ring-1 ring-white/20">
             Get started with #Creator now
           </span>
-          <h2 className="mt-5 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl">11 Years of Experience</h2>
+          <h2 className="mt-5 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl">11.9 Years of Experience</h2>
           <p className="mt-4 text-base text-white/80 md:text-lg">Our existing network, ready to put your brand in front of the right audience.</p>
         </motion.div>
 
         {/* Numbers – equal-height cards on every screen size */}
-        <div className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:grid-cols-3 md:gap-4 lg:grid-cols-5">
+        <div className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:grid-cols-3 md:gap-4 xl:grid-cols-6">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
@@ -44,7 +45,7 @@ const NetworkStats = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
-              className={`flex h-full min-w-0 flex-col rounded-3xl bg-white/[0.09] p-5 ring-1 ring-white/15 md:p-6 ${i === 0 ? "col-span-2 md:col-span-1" : ""}`}
+              className={`flex h-full min-w-0 flex-col rounded-3xl bg-white/[0.09] p-5 ring-1 ring-white/15 md:p-6`}
             >
               <s.icon className="h-6 w-6 text-white/80" strokeWidth={1.75} />
               <div className="mt-6 flex items-baseline gap-1.5">
