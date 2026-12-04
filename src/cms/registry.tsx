@@ -28,8 +28,6 @@ import ResultsSection from "@/components/ResultsSection";
 import ScarcityBanner from "@/components/ScarcityBanner";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import MobileStickyCTA from "@/components/MobileStickyCTA";
-import CustomCursor from "@/components/CustomCursor";
-import { useIsPreview } from "./ChromeContext";
 
 // Whole existing pages (rendered as one editable "page content" section)
 import Contact from "@/pages/Contact";
@@ -144,8 +142,9 @@ const legacy = (
   },
 });
 
-// CustomCursor is hidden inside the editor so you can point & click normally
-const CursorSection = () => (useIsPreview() ? null : <CustomCursor />);
+// The custom cursor is switched off site-wide (it lagged); the normal system cursor is used.
+// The section type stays registered so older saved pages that still list it don't break.
+const CursorSection = () => null;
 
 // ---------------------------------------------------------------------------
 // registry
