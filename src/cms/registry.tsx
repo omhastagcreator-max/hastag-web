@@ -46,7 +46,7 @@ import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import Terms from "@/pages/Terms";
 import ProductDetail from "@/pages/ProductDetail";
 import BookSession from "@/pages/BookSession";
-import { HomeOfferings, HomeVideoPortfolio, HomeResults, HomeFinalCTA } from "@/components/landing/HomeSections";
+import { HomeOfferings, HomeVideoPortfolio, HomeMetaAds, HomeResults, HomeFinalCTA } from "@/components/landing/HomeSections";
 
 const LINK_HELP = "A page (/contact), a section on this page (#faq), #book to open the ₹99 strategy-session questionnaire, or a full URL.";
 
@@ -441,6 +441,7 @@ const defs: SectionTypeDef[] = [
   legacy("page-book-session", "₹99 strategy session booking page", BookSession, "The strategy-session questionnaire and ₹99 booking, as a full page."),
   legacy("home-offerings", "Our two offerings (video + Meta Ads)", HomeOfferings),
   legacy("video-portfolio", "Video portfolio (Video Library sheet)", HomeVideoPortfolio, "Real client videos from src/data/videoLibrary.ts, with a tab per format."),
+  legacy("home-meta-ads", "Meta Ads preview (CTR / frequency benchmarks)", HomeMetaAds),
   legacy("home-results", "Results summary (Meta Ads case study)", HomeResults, "KPIs from src/data/caseStudies.ts – linked to the full case study on /meta-ads."),
   legacy("booking-cta", "Book strategy session CTA (₹99)", HomeFinalCTA),
   legacy("page-product", "Product details", ProductDetail, "The product page layout (title, gallery, price, checkout). Uses the product from the URL."),

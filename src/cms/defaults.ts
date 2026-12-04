@@ -74,21 +74,7 @@ export const BUILTIN_PAGES: Record<string, PageDoc> = {
       // 4. Real portfolio (Video Library sheet)
       s("home-video-portfolio", "video-portfolio"),
       // 5. Meta Ads preview
-      s("home-performance", "image-with-text", {
-        name: "Meta Ads preview",
-        advanced: { anchorId: "meta-ads" },
-        settings: {
-          eyebrow: "Meta Ads management",
-          heading: "Stop spending on ads. Start building a predictable revenue engine.",
-          text: "<p>Great videos only make money when they reach the right buyers. Our performance team plans, launches and optimises your Facebook &amp; Instagram ads – and scales what's profitable.</p><ul><li>Strategy, campaign structure and audience research</li><li>Structured creative testing with our own UGC &amp; video</li><li>Budget optimisation, retargeting and scaling</li><li>Pixel, Conversions API and transparent reporting</li></ul>",
-          image: "/google-search-meta-andromeda.jpg",
-          imagePosition: "right",
-          ratio: "auto",
-          buttonLabel: "Explore Meta Ads management",
-          buttonLink: ROUTES.meta,
-          buttonStyle: "dark",
-        },
-      }),
+      s("home-performance", "home-meta-ads"),
       // 6. Results
       s("home-results", "home-results"),
       // 7. Why brands choose us (credibility + the redesigned "11 Years" section)
