@@ -307,7 +307,6 @@ export const BUILTIN_FOOTER: PageDoc = {
     }),
     s("footer-whatsapp", "floating-whatsapp"),
     s("footer-mobile-cta", "mobile-sticky-cta"),
-    s("footer-cursor", "custom-cursor"),
   ],
 };
 
