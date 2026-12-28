@@ -34,6 +34,8 @@ import Contact from "@/pages/Contact";
 import Portfolio from "@/pages/Portfolio";
 import Services from "@/pages/Services";
 import WebDevelopment from "@/pages/WebDevelopment";
+import InfluencerMarketing from "@/pages/InfluencerMarketing";
+import EcomSales from "@/pages/EcomSales";
 import PerformanceMarketing from "@/pages/PerformanceMarketing";
 import Careers from "@/pages/Careers";
 import InfluencerUGC from "@/pages/InfluencerUGC";
@@ -433,6 +435,8 @@ const defs: SectionTypeDef[] = [
   legacy("page-services", "Services page content", Services),
   legacy("page-web-development", "Web development page content", WebDevelopment),
   legacy("page-performance-marketing", NEW_SERVICE_PAGES ? "Meta Ads page content" : "Performance marketing page content", NEW_SERVICE_PAGES ? PerformanceMarketing : PerformanceMarketingLegacy),
+  legacy("page-influencer-marketing", "Influencer marketing page content", InfluencerMarketing),
+  legacy("page-ecom-sales", "E-com sales page content", EcomSales),
   legacy("page-careers", "Careers page content", Careers),
   legacy("page-influencer-ugc", NEW_SERVICE_PAGES ? "Video production page content" : "Influencer / UGC page content", NEW_SERVICE_PAGES ? InfluencerUGC : InfluencerUGCLegacy),
   legacy("page-privacy", "Privacy policy content", PrivacyPolicy),

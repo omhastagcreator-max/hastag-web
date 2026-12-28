@@ -22,7 +22,7 @@ export const defaultNavLinks: NavLink[] = [
   },
   { 
     label: "Influencer Marketing", 
-    to: "/video-production"
+    to: "/influencer-marketing"
   },
   { 
     label: "Careers", 
@@ -123,7 +123,7 @@ const NavbarInner = (props: NavbarProps) => {
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-6">
+        <div className="hidden xl:flex items-center gap-6">
           {navLinks.map((link) => (
             <div
               key={link.label}
@@ -196,7 +196,7 @@ const NavbarInner = (props: NavbarProps) => {
         {/* Mobile toggle */}
         <button 
           aria-label="Toggle Navigation Menu" 
-          className="lg:hidden p-2 text-foreground min-w-[48px] min-h-[48px] flex items-center justify-center" 
+          className="xl:hidden p-2 text-foreground min-w-[48px] min-h-[48px] flex items-center justify-center" 
           onClick={() => setOpen(!open)}
         >
           {open ? <X size={28} /> : <Menu size={28} />}
@@ -210,7 +210,7 @@ const NavbarInner = (props: NavbarProps) => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="lg:hidden overflow-hidden bg-background/95 backdrop-blur-xl border-b border-border/50 shadow-2xl absolute w-full"
+            className="xl:hidden overflow-hidden bg-background/95 backdrop-blur-xl border-b border-border/50 shadow-2xl absolute w-full"
           >
             <div className="flex flex-col p-6 space-y-2 h-[80vh] overflow-y-auto pb-32">
               {navLinks.map((link) => (

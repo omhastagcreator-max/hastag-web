@@ -1,186 +1,65 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import ServicesGrid from "@/components/ServicesGrid";
-import { useEffect } from "react";
-import { ArrowRight, Code2, LineChart, ShieldCheck, X, CheckCircle2 } from "lucide-react";
-import { motion } from "framer-motion";
-import { useBooking } from "@/components/BookingProvider";
+import { ShieldCheck, Star, Truck } from "lucide-react";
+import ServicePage from "@/components/service/ServicePage";
+import { WEBSITE_PAGE } from "@/data/servicePages";
 
-export default function WebDevelopment() {
-  const { openBooking } = useBooking();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    document.title = "CRO-Optimized Website Development | HastagCreator";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-       metaDesc.setAttribute("content", "A 5th grader can build a website. We build conversion machines. Get high-velocity, CRO-optimized E-Commerce and Landing Pages engineered to sell.");
-    }
-  }, []);
+const NOTES = [
+  { n: 1, title: "Clear photo first", text: "Buyers see the product at once." },
+  { n: 2, title: "Price is easy to find", text: "No searching, no confusion." },
+  { n: 3, title: "One big Buy Now button", text: "The next step is always clear." },
+  { n: 4, title: "Trust details below", text: "Delivery, returns and safe payment." },
+];
 
+const Dot = ({ n, className = "" }: { n: number; className?: string }) => (
+  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white ring-4 ring-primary/15 ${className}`}>{n}</span>
+);
+
+/** A sample product page with notes. "Your Product" is a placeholder, not a client. */
+function StoreExample() {
   return (
-    <div className="min-h-screen flex flex-col pt-20 bg-background">
-      <Navbar />
-      
-      <main className="flex-1 overflow-hidden">
-        {/* Deep Psychological Hero Section */}
-        <div className="relative pt-20 pb-24 md:pt-32 md:pb-32 border-b border-border/50">
-           <div className="absolute inset-0 bg-secondary/20 pointer-events-none"></div>
-           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 blur-[120px] rounded-full pointer-events-none"></div>
-           
-           <div className="container-main px-4 relative z-10 max-w-5xl mx-auto text-center">
-              <span className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-xs font-black tracking-widest uppercase mb-8 border border-primary/20">
-                 <Code2 className="w-4 h-4" /> Destination Engineering
-              </span>
-              
-              <h1 className="text-4xl md:text-6xl lg:text-[5rem] font-black tracking-tighter mb-8 leading-[1.05] text-foreground">
-                 A 5th grader can build a website. <br className="hidden md:block" />
-                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">We build Conversion Machines.</span>
-              </h1>
-              
-              <p className="text-lg md:text-2xl text-muted-foreground font-medium max-w-3xl mx-auto leading-relaxed mb-12">
-                 Getting ad traffic is only <strong className="text-foreground">half the game.</strong> If your website cannot win the customer's trust and force a quick checkout, you are literally burning your ad budget.
+    <figure className="grid items-center gap-8 rounded-3xl bg-secondary p-6 sm:grid-cols-[230px_1fr] md:p-10">
+      <div aria-hidden className="mx-auto w-[230px] rounded-[2rem] border-[6px] border-charcoal bg-white p-3 shadow-xl">
+        <div className="relative h-40 rounded-2xl bg-gradient-to-br from-primary/15 to-primary/30">
+          <div className="absolute bottom-4 left-1/2 h-24 w-14 -translate-x-1/2 rounded-xl bg-primary" />
+          <div className="absolute bottom-[7rem] left-1/2 h-5 w-7 -translate-x-1/2 rounded-t-md bg-charcoal" />
+          <Dot n={1} className="absolute right-2 top-2" />
+        </div>
+        <p className="mt-3 text-sm font-bold text-foreground">Your Product</p>
+        <div className="mt-1 flex gap-0.5 text-amber-500">
+          {[1, 2, 3, 4, 5].map((s) => (
+            <Star key={s} className="h-3 w-3 fill-current" />
+          ))}
+        </div>
+        <div className="mt-2 flex items-center justify-between">
+          <span className="font-display text-xl font-extrabold text-foreground">₹799</span>
+          <Dot n={2} />
+        </div>
+        <div className="relative mt-3 rounded-full bg-primary py-2.5 text-center text-sm font-bold text-white">
+          Buy Now <Dot n={3} className="absolute -right-2 -top-3 ring-white" />
+        </div>
+        <div className="mt-3 flex items-center justify-between text-[10px] font-semibold text-muted-foreground">
+          <span className="flex items-center gap-1"><Truck className="h-3 w-3" /> Fast delivery</span>
+          <span className="flex items-center gap-1"><ShieldCheck className="h-3 w-3" /> Safe pay</span>
+          <Dot n={4} />
+        </div>
+      </div>
+      <figcaption>
+        <p className="font-display text-lg font-bold text-foreground">What a good product page does</p>
+        <ol className="mt-4 space-y-4">
+          {NOTES.map((x) => (
+            <li key={x.n} className="flex gap-3.5">
+              <Dot n={x.n} />
+              <p className="text-[15px] leading-snug text-muted-foreground">
+                <span className="block font-bold text-foreground">{x.title}</span> {x.text}
               </p>
-
-              <div className="flex flex-col sm:flex-row justify-center gap-4">
-                  <button 
-                    onClick={openBooking}
-                    className="w-full sm:w-auto bg-foreground text-background px-8 py-5 rounded-full text-lg font-bold shadow-xl hover:-translate-y-1 transition-all flex items-center justify-center gap-2"
-                  >
-                    Get a Free UX Audit <ArrowRight className="w-5 h-5" />
-                  </button>
-              </div>
-           </div>
-        </div>
-
-        {/* The Logic Section */}
-        <div className="py-24 bg-background">
-           <div className="container-main px-4 max-w-6xl">
-              <div className="grid md:grid-cols-3 gap-8">
-                 <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="bg-card p-8 rounded-3xl border border-border">
-                    <div className="w-14 h-14 bg-red-500/10 text-red-500 rounded-2xl flex items-center justify-center mb-6">
-                       <LineChart className="w-8 h-8 rotate-180" />
-                    </div>
-                    <h3 className="text-2xl font-black mb-3">Slow Speed = No Sales</h3>
-                    <p className="text-muted-foreground font-medium leading-relaxed">If it doesn't load in 3 seconds, the customer is gone. We engineer websites so fast that the customer doesn't even get time to second-guess.</p>
-                 </motion.div>
-                 <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="bg-card p-8 rounded-3xl border border-border">
-                    <div className="w-14 h-14 bg-blue-500/10 text-blue-500 rounded-2xl flex items-center justify-center mb-6">
-                       <ShieldCheck className="w-8 h-8" />
-                    </div>
-                    <h3 className="text-2xl font-black mb-3">Instant Trust (Bharosa)</h3>
-                    <p className="text-muted-foreground font-medium leading-relaxed">Customers don't want cheap, they want "safe". We make them feel you are a premium brand from second one. Reviews, badges, security - everything perfect.</p>
-                 </motion.div>
-                 <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="bg-card p-8 rounded-3xl border border-border">
-                    <div className="w-14 h-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6">
-                       <Code2 className="w-8 h-8" />
-                    </div>
-                    <h3 className="text-2xl font-black mb-3">"Buy Now" Psychology</h3>
-                    <p className="text-muted-foreground font-medium leading-relaxed">We don't just pick pretty colors. We design the flow so the customer's finger automatically moves to the 'Buy Now' button without any friction.</p>
-                 </motion.div>
-              </div>
-           </div>
-        </div>
-
-        {/* The Leaky Bucket Presentation Slide */}
-        <div className="py-24 bg-secondary/20 border-y border-border/50">
-           <div className="container-main px-4 max-w-5xl">
-              <div className="flex flex-col md:flex-row items-center gap-16">
-                 <div className="w-full md:w-1/2">
-                    <span className="text-red-500 font-bold tracking-widest uppercase text-sm mb-4 block">The Real Challenge</span>
-                    <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Traffic without Conversion is an incomplete system.</h2>
-                    <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
-                       Many founders invest heavily in Meta Ads to drive traffic to a standard website. The visitors arrive, but they often leave without completing the purchase. This results in highly expensive drops in the funnel.
-                    </p>
-                    <p className="text-muted-foreground text-lg font-medium leading-relaxed">
-                       If your Conversion Rate is stuck below 2%, increasing ad spend is inefficient. We optimize the core user experience first, because that's the *asli game*.
-                    </p>
-                 </div>
-                 <div className="w-full md:w-1/2 relative">
-                    <div className="absolute inset-0 bg-red-500/20 blur-3xl rounded-full"></div>
-                    <div className="bg-card p-8 rounded-3xl border border-border/50 shadow-2xl relative z-10">
-                       <h3 className="text-xl font-bold mb-6 text-center border-b border-border/50 pb-4">The Math (CRO Power)</h3>
-                       <div className="space-y-4 font-mono text-sm">
-                          <div className="flex justify-between items-center text-red-400">
-                             <span>Ad Spend (₹100k)</span>
-                             <span>10,000 Visitors</span>
-                          </div>
-                          <div className="flex justify-between items-center text-muted-foreground">
-                             <span>Normal Agency Website (1.2%)</span>
-                             <span>120 Sales</span>
-                          </div>
-                          <div className="h-px bg-border my-2"></div>
-                          <div className="flex justify-between items-center text-emerald-400 font-bold text-base">
-                             <span>HastagCreator Website (3.5%)</span>
-                             <span>350 Sales</span>
-                          </div>
-                          <div className="mt-6 text-center text-muted-foreground text-xs italic">
-                             *Exact same ad spend. But the revenue jumps 3x just by fixing the website flow!*
-                          </div>
-                       </div>
-                    </div>
-                 </div>
-              </div>
-           </div>
-        </div>
-
-        {/* The Contrast Table */}
-        <div className="py-24 bg-background">
-           <div className="container-main px-4 max-w-5xl">
-              <div className="text-center mb-16">
-                 <h2 className="text-3xl md:text-5xl font-black mb-4 tracking-tight">Other Agencies vs HastagCreator</h2>
-                 <p className="text-muted-foreground text-lg">See how an optimized infrastructure and CRO directly impacts your bottom line.</p>
-              </div>
-
-              <div className="overflow-x-auto">
-                 <table className="w-full text-left border-collapse min-w-[800px]">
-                    <thead>
-                       <tr>
-                          <th className="p-6 border-b border-border/50 text-muted-foreground font-bold w-[30%] text-xl">The Difference</th>
-                          <th className="p-6 border-b border-border/50 bg-red-500/5 text-red-500 font-black w-[35%] text-center rounded-tl-2xl">What Other Agencies Do</th>
-                          <th className="p-6 border-b border-border/50 bg-primary/10 text-primary font-black w-[35%] text-center rounded-tr-2xl">What We Do (CRO Focus)</th>
-                       </tr>
-                    </thead>
-                    <tbody className="font-medium">
-                       <tr>
-                          <td className="p-6 border-b border-border/50">Website Speed</td>
-                          <td className="p-6 border-b border-border/50 bg-red-500/5 text-center text-muted-foreground"><X className="w-5 h-5 text-red-500 mx-auto mb-2" />Standard loading times. Pages take 4-5 seconds to render.</td>
-                          <td className="p-6 border-b border-border/50 bg-primary/5 text-center font-bold text-foreground"><CheckCircle2 className="w-5 h-5 text-green-500 mx-auto mb-2" />Sub-second load times engineered to prevent traffic bounce.</td>
-                       </tr>
-                       <tr>
-                          <td className="p-6 border-b border-border/50">User Navigation & Flow</td>
-                          <td className="p-6 border-b border-border/50 bg-red-500/5 text-center text-muted-foreground"><X className="w-5 h-5 text-red-500 mx-auto mb-2" />Confusing layouts requiring multiple clicks to find products.</td>
-                          <td className="p-6 border-b border-border/50 bg-primary/5 text-center font-bold text-foreground"><CheckCircle2 className="w-5 h-5 text-green-500 mx-auto mb-2" />Frictionless, direct-to-checkout paths guided by heatmap data.</td>
-                       </tr>
-                       <tr>
-                          <td className="p-6 border-b border-border/50">Call To Action (CTA)</td>
-                          <td className="p-6 border-b border-border/50 bg-red-500/5 text-center text-muted-foreground"><X className="w-5 h-5 text-red-500 mx-auto mb-2" />Generic "Buy Now" at the bottom of the page.</td>
-                          <td className="p-6 border-b border-border/50 bg-primary/5 text-center font-bold text-foreground"><CheckCircle2 className="w-5 h-5 text-green-500 mx-auto mb-2" />Sticky CTAs with micro-copy strategically placed to neutralize buying anxiety.</td>
-                       </tr>
-                       <tr>
-                          <td className="p-6 border-b border-border/50">Trust & Psychology</td>
-                          <td className="p-6 border-b border-border/50 bg-red-500/5 text-center text-muted-foreground"><X className="w-5 h-5 text-red-500 mx-auto mb-2" />Relying purely on aesthetics without trust markers.</td>
-                          <td className="p-6 border-b border-border/50 bg-primary/5 text-center font-bold text-foreground"><CheckCircle2 className="w-5 h-5 text-green-500 mx-auto mb-2" />Strategic placement of reviews, guarantees, and security badges directly at high-friction points.</td>
-                       </tr>
-                       <tr>
-                          <td className="p-6 border-b border-border/50">Checkout Friction</td>
-                          <td className="p-6 border-b border-border/50 bg-red-500/5 text-center text-muted-foreground"><X className="w-5 h-5 text-red-500 mx-auto mb-2" />Long, multi-stage forms that cause cart abandonment.</td>
-                          <td className="p-6 border-b border-border/50 bg-primary/10 text-center font-black text-primary rounded-br-2xl text-[15px]"><CheckCircle2 className="w-6 h-6 text-green-500 mx-auto mb-2" />1-Page, guest-friendly checkout maximizing Average Order Value (AOV).</td>
-                       </tr>
-                    </tbody>
-                 </table>
-              </div>
-           </div>
-        </div>
-
-        {/* Attached Services via dynamic Prop */}
-        <ServicesGrid 
-           filterKeyword="web" 
-           title="Our Development Packages" 
-           subtitle="From high-velocity single landing pages to complete Shopify E-Commerce overhauls." 
-        />
-
-      </main>
-      <Footer />
-    </div>
+            </li>
+          ))}
+        </ol>
+      </figcaption>
+    </figure>
   );
+}
+
+/** /web-development */
+export default function WebDevelopment() {
+  return <ServicePage page={WEBSITE_PAGE} media={<StoreExample />} />;
 }
