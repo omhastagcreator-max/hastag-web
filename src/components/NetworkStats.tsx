@@ -58,8 +58,8 @@ const NetworkStats = () => {
           ))}
         </div>
 
-        {/* Talent network + Google proof */}
-        <div className="mt-3 grid gap-3 md:mt-4 md:gap-4 lg:grid-cols-[1.6fr_1fr]">
+        {/* Talent network */}
+        <div className="mt-3 md:mt-4">
           <div className="rounded-3xl bg-black/15 p-5 ring-1 ring-white/10 md:p-6">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/60">Plus access to</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -76,23 +76,6 @@ const NetworkStats = () => {
               ))}
             </div>
           </div>
-          <figure className="flex items-center gap-4 rounded-3xl bg-white p-3 pr-5 text-foreground">
-            <img
-              src="/google-ranking-mumbai.jpg"
-              alt="HastagCreator ranked #1 on Google for 'influencer marketing agency in Mumbai'"
-              loading="lazy"
-              className="h-20 w-28 shrink-0 rounded-2xl object-cover object-left-top"
-            />
-            <figcaption className="min-w-0">
-              <div className="flex text-yellow-400" aria-label="5 out of 5 stars">
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <Star key={s} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
-              <div className="mt-1 text-sm font-bold">5.0 (36) on Google</div>
-              <div className="text-xs text-muted-foreground">#1 for “influencer marketing agency in Mumbai”</div>
-            </figcaption>
-          </figure>
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">

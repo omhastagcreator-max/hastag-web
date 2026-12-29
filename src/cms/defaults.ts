@@ -99,6 +99,7 @@ export const BUILTIN_PAGES: Record<string, PageDoc> = {
         },
       }),
       s("home-network-stats", "network-stats"),
+      s("home-google-ranking", "google-ranking"),
       // 8. Working process
       s("home-video-process", "features", {
         name: "Working process",

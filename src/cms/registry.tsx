@@ -10,6 +10,7 @@ import TrustedBrands from "@/components/TrustedBrands";
 import PerformanceMarketingGlimpse from "@/components/PerformanceMarketingGlimpse";
 import InfluencerMarketingGlimpse from "@/components/InfluencerMarketingGlimpse";
 import NetworkStats from "@/components/NetworkStats";
+import GoogleRanking from "@/components/GoogleRanking";
 import HowItWorks from "@/components/HowItWorks";
 import WebDevelopmentGlimpse from "@/components/WebDevelopmentGlimpse";
 import MarketingBreakdown from "@/components/MarketingBreakdown";
@@ -413,6 +414,7 @@ const defs: SectionTypeDef[] = [
   legacy("perf-glimpse", "Problem / funnel section", PerformanceMarketingGlimpse),
   legacy("influencer-glimpse", "Ads problem section", InfluencerMarketingGlimpse),
   legacy("network-stats", "Experience + numbers", NetworkStats),
+  legacy("google-ranking", "Google search ranking", GoogleRanking),
   legacy("how-it-works", "How we work", HowItWorks),
   legacy("webdev-glimpse", "Website / conversion section", WebDevelopmentGlimpse),
   legacy("marketing-breakdown", "Scaling section", MarketingBreakdown),
