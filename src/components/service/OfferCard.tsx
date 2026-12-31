@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
-import { CalendarDays, CheckCircle2 } from "lucide-react";
+import * as SelectPrimitive from "@radix-ui/react-select";
+import { Check, CheckCircle2 } from "lucide-react";
 import { BookSessionButton } from "@/components/site/primitives";
-import type { ServicePageData } from "@/data/servicePages";
+import { Select, SelectContent, SelectGroup, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { PLAN_GROUPS, getPlan, type ServicePageData } from "@/data/servicePages";
 import { monthlyOffer, percentOff } from "@/lib/monthlyOffer";
-import { track, whatsappUrl } from "@/lib/track";
-import { cn } from "@/lib/utils";
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-/** The box that stays on screen: key points, price, days left in this month's offer and the booking button. */
+/** The box that stays on screen: key points, one dropdown with every service, the price and the booking button. */
 export default function OfferCard({ page }: { page: ServicePageData }) {
-  const [planId, setPlanId] = useState(page.plans[0].id);
+  const [planId, setPlanId] = useState(page.defaultPlan);
   const [offer, setOffer] = useState(() => monthlyOffer());
-  const plan = page.plans.find((p) => p.id === planId) || page.plans[0];
+  const plan = getPlan(planId);
 
   // Keeps the day count right if the page is left open past midnight.
   useEffect(() => {
@@ -31,55 +31,52 @@ export default function OfferCard({ page }: { page: ServicePageData }) {
       </ul>
 
       <div className="mt-5 border-t border-border pt-5">
-        {page.plans.length > 1 && (
-          <div role="group" aria-label="Choose a plan" className="mb-4 flex gap-1 rounded-xl bg-secondary p-1">
-            {page.plans.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                aria-pressed={p.id === plan.id}
-                onClick={() => setPlanId(p.id)}
-                className={cn("min-h-[44px] flex-1 rounded-lg px-1.5 text-xs font-bold leading-tight transition-colors", p.id === plan.id ? "bg-white text-primary shadow-sm" : "text-muted-foreground hover:text-foreground")}
-              >
-                {p.label}
-              </button>
+        <Select value={planId} onValueChange={setPlanId}>
+          <SelectTrigger aria-label="Choose a service or package" className="h-12 rounded-xl bg-white px-4 text-[15px] font-bold text-foreground">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent position="popper" className="max-h-[min(24rem,var(--radix-select-content-available-height))] w-[var(--radix-select-trigger-width)] rounded-xl bg-white">
+            {PLAN_GROUPS.map((g) => (
+              <SelectGroup key={g.name}>
+                <SelectLabel className="px-3 pb-1 pt-3 text-xs font-semibold text-muted-foreground">{g.name}</SelectLabel>
+                {g.plans.map((p) => (
+                  <SelectPrimitive.Item
+                    key={p.id}
+                    value={p.id}
+                    className="flex min-h-[44px] cursor-pointer select-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-foreground outline-none data-[highlighted]:bg-primary/[0.08] data-[state=checked]:text-primary"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <SelectPrimitive.ItemText>{p.label}</SelectPrimitive.ItemText>
+                      <SelectPrimitive.ItemIndicator>
+                        <Check className="h-4 w-4" />
+                      </SelectPrimitive.ItemIndicator>
+                    </span>
+                    {p.price && <span className="shrink-0 text-muted-foreground">{inr(p.price)}</span>}
+                  </SelectPrimitive.Item>
+                ))}
+              </SelectGroup>
             ))}
-          </div>
-        )}
+          </SelectContent>
+        </Select>
 
-        <div aria-live="polite">
+        <div aria-live="polite" className="mt-5">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="font-display text-[1.75rem] font-extrabold leading-none tracking-tight text-foreground">{plan.price ? inr(plan.price) : "Price on request"}</span>
             {plan.per && <span className="text-sm font-semibold text-muted-foreground">{plan.per}</span>}
           </div>
           {plan.price && plan.was && (
-            <>
-              <p className="mt-2 text-sm">
-                <span className="text-muted-foreground">
-                  <span className="sr-only">Regular price </span>
-                  <s>{inr(plan.was)}</s>
-                </span>{" "}
-                <span className="font-bold text-emerald-700">({percentOff(plan.price, plan.was)}% OFF)</span>
-              </p>
-              <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                <CalendarDays className="h-4 w-4 text-red-600" /> {offer.month} offer ends <span className="font-bold text-red-600">{offer.label}</span>
-              </p>
-            </>
+            <p className="mt-2 text-sm font-semibold">
+              <span className="font-normal text-muted-foreground">
+                <span className="sr-only">Regular price </span>
+                <s>{inr(plan.was)}</s>
+              </span>{" "}
+              <span className="text-emerald-700">{percentOff(plan.price, plan.was)}% OFF</span>, <span className="text-red-600">ends {offer.label}</span>
+            </p>
           )}
-          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{plan.note}</p>
+          {plan.note && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{plan.note}</p>}
         </div>
 
-        <BookSessionButton source={`offer_${page.slug}_${plan.id}`} service={plan.service} label="Book a Call" className="mt-4 w-full" />
-        <a
-          href={whatsappUrl(`Hi HastagCreator, I want to know more about ${page.name} (${plan.label}).`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => track("WhatsApp_Click", { cta_location: `offer_${page.slug}` })}
-          className="mt-2 flex min-h-[44px] items-center justify-center rounded-full text-sm font-bold text-foreground underline-offset-4 hover:underline"
-        >
-          Ask on WhatsApp
-        </a>
-        <p className="text-center text-xs text-muted-foreground">₹99 only books your call. It is not the service price.</p>
+        <BookSessionButton source={`offer_${page.slug}_${plan.id}`} service={plan.service} label="Book a Call" className="mt-5 w-full" />
       </div>
     </div>
   );

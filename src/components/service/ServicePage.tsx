@@ -7,7 +7,7 @@ import OfferCard from "./OfferCard";
 import { ClientReviews, DashboardProof } from "./ProofBoxes";
 import { FinalBookingCTA } from "@/components/site/primitives";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import type { ServicePageData } from "@/data/servicePages";
+import { getPlan, type ServicePageData } from "@/data/servicePages";
 
 export function Block({ id, title, intro, children }: { id?: string; title: string; intro?: string; children: ReactNode }) {
   return (
@@ -153,7 +153,7 @@ export default function ServicePage({ page, media, work }: { page: ServicePageDa
         </div>
         <FinalBookingCTA
           source={`${page.slug}_final`}
-          service={page.plans[0].service}
+          service={getPlan(page.defaultPlan).service}
           title="Let's talk about your brand."
           text="Book a one-to-one call. We will look at your product, tell you what is stopping your sales and suggest the right plan."
         />

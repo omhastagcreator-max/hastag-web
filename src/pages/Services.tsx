@@ -4,13 +4,12 @@ import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { BookSessionButton } from "@/components/site/primitives";
-import { SERVICE_PAGES } from "@/data/servicePages";
+import { SERVICE_PAGES, getPlan } from "@/data/servicePages";
 import { whatsappUrl } from "@/lib/track";
 
-// Lowest price anyone can buy on its own ("with-videos" needs a second purchase, so it is skipped)
-const priceLine = (plans: (typeof SERVICE_PAGES)[number]["plans"]) => {
-  const priced = plans.filter((p) => p.price && p.id !== "with-videos").sort((a, b) => a.price! - b.price!)[0];
-  return priced ? `From ₹${priced.price!.toLocaleString("en-IN")}${priced.per === "/month" ? " a month" : ""}` : "Price on request";
+const priceLine = (planId: string) => {
+  const p = getPlan(planId);
+  return p.price ? `From ₹${p.price.toLocaleString("en-IN")}${p.per === "/month" ? " a month" : ""}` : "Price on request";
 };
 
 /** /services – one row per service, each linking to its own page */
@@ -32,7 +31,7 @@ export default function Services() {
                 <h2 className="font-display text-xl font-extrabold group-hover:text-primary md:text-2xl">{s.name}</h2>
                 <p className="max-w-xl text-[15px] leading-relaxed text-muted-foreground">{s.intro}</p>
                 <span className="flex items-center gap-2 text-sm font-bold text-primary md:justify-end">
-                  {priceLine(s.plans)} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  {priceLine(s.fromPlan)} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             </li>
