@@ -10,6 +10,8 @@ import type { BookingServiceId } from "@/components/BookingProvider";
 
 export interface Plan {
   id: string;
+  /** Service page whose points are shown with this plan. */
+  page?: string;
   /** Name in the dropdown */
   label: string;
   /** Missing price = "Price on request" */
@@ -59,48 +61,38 @@ const VIDEOS = 65000;
 const WEBSITE = 19500;
 const META = 42465;
 const META_REGULAR = 45750;
-const META_WITH_VIDEOS = 35271;
 const FULL_COMBO = 107794;
 const VIDEO_META_COMBO = 90244;
 
-/** Every service and package. The same dropdown is shown on all service pages. */
+const COMBO_NOTE = "Ad budget is extra.";
+
+/**
+ * Every service. The same short dropdown is shown on all service pages.
+ * Keep it short: one row per choice, no two rows that sound alike.
+ */
 export const PLAN_GROUPS: { name: string; plans: Plan[] }[] = [
   {
-    name: "Videos",
+    name: "Video packages",
     plans: [
-      { id: "studio-videos", label: "10 studio videos", price: VIDEOS, note: "₹6,500 per video.", service: "studio" },
-      { id: "home-videos", label: "30 home style videos", price: 30 * 2600, note: "₹2,600 per video.", service: "ugc" },
-      { id: "influencer-videos", label: "Influencer videos", service: "influencer" },
+      { id: "studio-videos", page: "video-production", label: "10 studio videos", price: VIDEOS, note: "₹6,500 per video.", service: "studio" },
+      { id: "home-videos", page: "video-production", label: "30 home style videos", price: 30 * 2600, note: "₹2,600 per video.", service: "ugc" },
     ],
   },
   {
-    name: "Meta Ads",
+    name: "Services",
     plans: [
-      { id: "ads-only", label: "Meta Ads", price: META, was: META_REGULAR, per: "/month", note: "For 4 months, then 12% of sales. Ad budget is extra.", service: "meta" },
-      { id: "with-videos", label: "Meta Ads with our videos", price: META_WITH_VIDEOS, was: META_REGULAR, per: "/month", note: "Videos are charged separately. For 4 months, then 12% of sales. Ad budget is extra.", service: "combo" },
-    ],
-  },
-  {
-    name: "Combos",
-    plans: [
-      { id: "full", label: "Website + Videos + Ads", price: FULL_COMBO, was: VIDEOS + WEBSITE + META, note: "Ad budget is extra.", service: "combo" },
-      { id: "videos-meta", label: "Videos + Ads", price: VIDEO_META_COMBO, was: VIDEOS + META, note: "Ad budget is extra.", service: "combo" },
-      { id: "starter", label: "Quick Scale Starter", price: 64999, per: "one time", note: "10 home style videos, website improvements and free Meta Ads management. Ad budget is extra.", service: "combo" },
-    ],
-  },
-  {
-    name: "Website",
-    plans: [
-      { id: "website", label: "New website", price: WEBSITE, per: "one time", service: "unsure" },
-      { id: "website-changes", label: "Website changes", price: 9750, service: "unsure" },
-    ],
-  },
-  {
-    name: "More services",
-    plans: [
-      { id: "influencer", label: "Influencer marketing", service: "influencer" },
+      { id: "ads-only", page: "meta-ads", label: "Meta Ads", price: META, was: META_REGULAR, per: "/month", note: "This price is for 4 months. After that, 12% of sales. Ad budget is extra.", service: "meta" },
+      { id: "website", page: "web-development", label: "New website", price: WEBSITE, per: "one time", service: "unsure" },
+      { id: "influencer", page: "influencer-marketing", label: "Influencer marketing", service: "influencer" },
       { id: "google-ads", label: "Google Ads", service: "unsure" },
       { id: "podcast", label: "Podcast branding", service: "unsure" },
+    ],
+  },
+  {
+    name: "Take together and save",
+    plans: [
+      { id: "videos-meta", page: "ecom-sales", label: "Videos + Ads", price: VIDEO_META_COMBO, was: VIDEOS + META, note: COMBO_NOTE, service: "combo" },
+      { id: "full", page: "ecom-sales", label: "Website + Videos + Ads", price: FULL_COMBO, was: VIDEOS + WEBSITE + META, note: COMBO_NOTE, service: "combo" },
     ],
   },
 ];
@@ -187,7 +179,7 @@ export const VIDEO_PAGE: ServicePageData = {
   highlight: "stop, trust and buy.",
   intro: "We write, shoot and edit videos for your product. Use them in ads, on Instagram and on your website.",
   cardPoints: ["Home style, studio and influencer videos", "You approve every script before we shoot", "Creators and shoot managed by us", "Made for Reels and Meta Ads", "60-Day Guarantee"],
-  defaultPlan: "videos-meta",
+  defaultPlan: "studio-videos",
   fromPlan: "studio-videos",
   bonusHeading: "Bonus resources",
   bonus: [GUARANTEE],
@@ -269,7 +261,7 @@ export const WEBSITE_PAGE: ServicePageData = {
   highlight: "easy to buy from you.",
   intro: "We build online stores that open fast, look trustworthy and take orders without confusion.",
   cardPoints: ["Shopify and custom stores", "Made for mobile first", "Fast loading pages", "Simple, short checkout", "Reviews and trust badges in the right place"],
-  defaultPlan: "full",
+  defaultPlan: "website",
   fromPlan: "website",
   bonusHeading: "Get more from your new website",
   bonus: [
@@ -311,7 +303,7 @@ export const ECOM_PAGE: ServicePageData = {
   intro: "Good ads need good videos. Good videos need a good website. We do all three, so you get more orders.",
   cardPoints: SALES_POINTS,
   defaultPlan: "full",
-  fromPlan: "starter",
+  fromPlan: "videos-meta",
   bonusHeading: "Bonus resources",
   bonus: [GUARANTEE],
   getHeading: "What we do for you",
