@@ -5,6 +5,7 @@ import { ArrowRight, CalendarCheck, CheckCircle2 } from "lucide-react";
 import { requestBooking, type BookingServiceId } from "@/components/BookingProvider";
 import { smoothScrollToElement } from "@/components/AuditCTA";
 import { track, trackOnce, type TrackEvent } from "@/lib/track";
+import type { Coupon } from "@/lib/coupon";
 import { useIsPreview } from "@/cms/ChromeContext";
 import { cn } from "@/lib/utils";
 import { FREE_CTA_LABEL, NEW_SERVICE_PAGES } from "@/config/launch";
@@ -103,6 +104,8 @@ export const buttonClass = (v: BtnVariant = "primary", className = "") => cn(btn
 export function BookSessionButton({
   source,
   service,
+  plan,
+  coupon,
   variant = "primary",
   label = BOOK_CTA,
   className = "",
@@ -110,6 +113,8 @@ export function BookSessionButton({
 }: {
   source: string;
   service?: BookingServiceId;
+  plan?: string;
+  coupon?: Coupon;
   variant?: BtnVariant;
   label?: string;
   className?: string;
@@ -121,7 +126,7 @@ export function BookSessionButton({
     showPrice = false;
   }
   return (
-    <button type="button" onClick={() => requestBooking({ source, service })} className={buttonClass(variant, cn("group", className))} data-cta="book-session" data-cta-location={source}>
+    <button type="button" onClick={() => requestBooking({ source, service, plan, coupon })} className={buttonClass(variant, cn("group", className))} data-cta="book-session" data-cta-location={source}>
       <CalendarCheck className="h-4 w-4 shrink-0" />
       <span>
         {label}

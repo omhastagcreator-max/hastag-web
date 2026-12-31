@@ -169,3 +169,18 @@ test('reports a clear 503 (and stores nothing) when payments are not configured'
     process.env.RAZORPAY_KEY_SECRET = secret;
   }
 });
+
+test('coupon: checked by the server and saved with the booking; unknown codes are dropped', async () => {
+  process.env.COUPONS = 'NEW10:10%';
+  let r = await call('coupon', { code: 'new10' });
+  assert.deepEqual([r.status, r.body], [200, { code: 'NEW10', percent: 10 }]);
+  r = await call('coupon', { code: 'FAKE' });
+  assert.equal(r.status, 404);
+  r = await call('create', submission({ plan: 'Meta Ads', coupon: 'NEW10' }));
+  assert.equal(r.status, 200);
+  assert.equal(orders.get(r.body.orderId).notes.coupon, 'NEW10 (10% off)');
+  assert.equal(orders.get(r.body.orderId).notes.selected_plan, 'Meta Ads');
+  assert.equal(orders.get(r.body.orderId).amount, 9900); // the call fee never changes
+  r = await call('create', submission({ coupon: 'FAKE' }));
+  assert.equal(orders.get(r.body.orderId).notes.coupon, undefined);
+});

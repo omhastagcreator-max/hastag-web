@@ -10,9 +10,7 @@ import type { BookingServiceId } from "@/components/BookingProvider";
 
 export interface Plan {
   id: string;
-  /** Service page whose points are shown with this plan. */
-  page?: string;
-  /** Name in the dropdown */
+  /** Name in the offer box */
   label: string;
   /** Missing price = "Price on request" */
   price?: number;
@@ -38,8 +36,8 @@ export interface ServicePageData {
   intro: string;
   /** Lines in the offer card (the box that stays on screen). */
   cardPoints: string[];
-  /** Plan id (see PLAN_GROUPS) picked in the dropdown when the page opens. */
-  defaultPlan: string;
+  /** Plans shown in the offer box on this page (ids from ALL_PLANS). The first one is picked when the page opens. */
+  planIds: string[];
   /** Plan id used for the "From ₹…" price on /services. */
   fromPlan: string;
   bonus: { title: string; text: string; tag?: string; link?: { label: string; to: string } }[];
@@ -66,38 +64,18 @@ const VIDEO_META_COMBO = 90244;
 
 const COMBO_NOTE = "Ad budget is extra.";
 
-/**
- * Every service. The same short dropdown is shown on all service pages.
- * Keep it short: one row per choice, no two rows that sound alike.
- */
-export const PLAN_GROUPS: { name: string; plans: Plan[] }[] = [
-  {
-    name: "Video packages",
-    plans: [
-      { id: "studio-videos", page: "video-production", label: "10 studio videos", price: VIDEOS, note: "₹6,500 per video.", service: "studio" },
-      { id: "home-videos", page: "video-production", label: "30 home style videos", price: 30 * 2600, note: "₹2,600 per video.", service: "ugc" },
-    ],
-  },
-  {
-    name: "Services",
-    plans: [
-      { id: "ads-only", page: "meta-ads", label: "Meta Ads", price: META, was: META_REGULAR, per: "/month", note: "This price is for 4 months. After that, 12% of sales. Ad budget is extra.", service: "meta" },
-      { id: "website", page: "web-development", label: "New website", price: WEBSITE, per: "one time", service: "unsure" },
-      { id: "influencer", page: "influencer-marketing", label: "Influencer marketing", service: "influencer" },
-      { id: "google-ads", label: "Google Ads", service: "unsure" },
-      { id: "podcast", label: "Podcast branding", service: "unsure" },
-    ],
-  },
-  {
-    name: "Take together and save",
-    plans: [
-      { id: "videos-meta", page: "ecom-sales", label: "Videos + Ads", price: VIDEO_META_COMBO, was: VIDEOS + META, note: COMBO_NOTE, service: "combo" },
-      { id: "full", page: "ecom-sales", label: "Website + Videos + Ads", price: FULL_COMBO, was: VIDEOS + WEBSITE + META, note: COMBO_NOTE, service: "combo" },
-    ],
-  },
+/** Every service and package. Each page lists its own ones in `planIds`. */
+export const ALL_PLANS: Plan[] = [
+  { id: "studio-videos", label: "10 studio videos", price: VIDEOS, note: "₹6,500 per video.", service: "studio" },
+  { id: "home-videos", label: "30 home style videos", price: 30 * 2600, note: "₹2,600 per video.", service: "ugc" },
+  { id: "ads-only", label: "Meta Ads", price: META, was: META_REGULAR, per: "/month", note: "For 4 months, then 12% of sales. Ad budget is extra.", service: "meta" },
+  { id: "website", label: "New website", price: WEBSITE, per: "one time", service: "unsure" },
+  { id: "influencer", label: "Influencer marketing", service: "influencer" },
+  { id: "google-ads", label: "Google Ads", service: "unsure" },
+  { id: "podcast", label: "Podcast branding", service: "unsure" },
+  { id: "videos-meta", label: "Videos + Ads", price: VIDEO_META_COMBO, was: VIDEOS + META, note: COMBO_NOTE, service: "combo" },
+  { id: "full", label: "Website + Videos + Ads", price: FULL_COMBO, was: VIDEOS + WEBSITE + META, note: COMBO_NOTE, service: "combo" },
 ];
-
-export const ALL_PLANS = PLAN_GROUPS.flatMap((g) => g.plans);
 export const getPlan = (id: string) => ALL_PLANS.find((p) => p.id === id) as Plan;
 
 const GUARANTEE = {
@@ -134,7 +112,7 @@ export const META_PAGE: ServicePageData = {
   highlight: "regular orders and real profit.",
   intro: "We run your Facebook and Instagram ads from start to finish. You get orders. We handle the rest.",
   cardPoints: SALES_POINTS,
-  defaultPlan: "ads-only",
+  planIds: ["ads-only", "google-ads", "videos-meta"],
   fromPlan: "ads-only",
   bonusHeading: "Included in your plan",
   bonus: [
@@ -179,7 +157,7 @@ export const VIDEO_PAGE: ServicePageData = {
   highlight: "stop, trust and buy.",
   intro: "We write, shoot and edit videos for your product. Use them in ads, on Instagram and on your website.",
   cardPoints: ["Home style, studio and influencer videos", "You approve every script before we shoot", "Creators and shoot managed by us", "Made for Reels and Meta Ads", "60-Day Guarantee"],
-  defaultPlan: "studio-videos",
+  planIds: ["studio-videos", "home-videos", "videos-meta"],
   fromPlan: "studio-videos",
   bonusHeading: "Bonus resources",
   bonus: [GUARANTEE],
@@ -219,7 +197,7 @@ export const INFLUENCER_PAGE: ServicePageData = {
   highlight: "actual sales.",
   intro: "We connect your brand with the right creators, celebrities and pages. We manage everything from first call to final post.",
   cardPoints: ["20,000+ PAN India Creators", "511+ Celebrities", "31 Cr+ Meme & Social Page Reach", "75+ IPL & Sports Icons", "Multi-Language Campaign Reach"],
-  defaultPlan: "influencer",
+  planIds: ["influencer", "podcast"],
   fromPlan: "influencer",
   bonusHeading: "Use the same videos again",
   bonus: [
@@ -261,7 +239,7 @@ export const WEBSITE_PAGE: ServicePageData = {
   highlight: "easy to buy from you.",
   intro: "We build online stores that open fast, look trustworthy and take orders without confusion.",
   cardPoints: ["Shopify and custom stores", "Made for mobile first", "Fast loading pages", "Simple, short checkout", "Reviews and trust badges in the right place"],
-  defaultPlan: "website",
+  planIds: ["website", "full"],
   fromPlan: "website",
   bonusHeading: "Get more from your new website",
   bonus: [
@@ -302,7 +280,7 @@ export const ECOM_PAGE: ServicePageData = {
   highlight: "ads, videos and website from one team.",
   intro: "Good ads need good videos. Good videos need a good website. We do all three, so you get more orders.",
   cardPoints: SALES_POINTS,
-  defaultPlan: "full",
+  planIds: ["full", "videos-meta"],
   fromPlan: "videos-meta",
   bonusHeading: "Bonus resources",
   bonus: [GUARANTEE],

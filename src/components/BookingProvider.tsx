@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { track } from "@/lib/track";
+import type { Coupon } from "@/lib/coupon";
 import { NEW_SERVICE_PAGES } from "@/config/launch";
 
 export type BookingServiceId = "ugc" | "studio" | "influencer" | "meta" | "combo" | "unsure";
@@ -9,6 +10,9 @@ export interface OpenBookingOptions {
   service?: BookingServiceId;
   /** Analytics: which CTA opened the questionnaire. */
   source?: string;
+  /** Plan and coupon picked in the offer box – saved with the booking. */
+  plan?: string;
+  coupon?: Coupon;
 }
 
 interface BookingContextType {

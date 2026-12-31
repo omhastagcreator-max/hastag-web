@@ -19,7 +19,7 @@ export default function BookingModal() {
           <BookingAside />
         </div>
         <div className="flex-1 overflow-y-auto overscroll-contain bg-background px-5 pb-6 pt-12 sm:px-8 md:px-10 md:pt-10">
-          {isOpen && <StrategyQuestionnaire initialService={options.service} source={options.source} onClose={closeBooking} />}
+          {isOpen && <StrategyQuestionnaire initialService={options.service} source={options.source} plan={options.plan} coupon={options.coupon} onClose={closeBooking} />}
         </div>
       </DialogContent>
     </Dialog>

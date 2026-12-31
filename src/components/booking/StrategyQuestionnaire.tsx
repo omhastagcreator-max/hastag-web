@@ -1,3 +1,4 @@
+import { couponLabel, type Coupon } from "@/lib/coupon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRazorpay } from "react-razorpay";
@@ -194,13 +195,20 @@ function Field({
 // ---------------------------------------------------------------------------
 // main component
 // ---------------------------------------------------------------------------
+/** Plan and coupon picked in the offer box, as summary rows. */
+const pickedRows = (plan?: string, coupon?: Coupon) => [...(plan ? [["Package", plan]] : []), ...(coupon ? [["Coupon", `${coupon.code}, ${couponLabel(coupon)} on the package`]] : [])];
+
 export default function StrategyQuestionnaire({
   initialService,
   source = "booking",
+  plan,
+  coupon,
   onClose,
 }: {
   initialService?: BookingServiceId;
   source?: string;
+  plan?: string;
+  coupon?: Coupon;
   onClose?: () => void;
 }) {
   const [saved, setSaved] = useState<Saved>(() => {
@@ -318,7 +326,7 @@ export default function StrategyQuestionnaire({
       // Optional e-mail notification (existing Web3Forms integration, only if configured)
       const k = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
       if (k) {
-        const lines = summarize(answers).map(([a, b]) => `${a}: ${b}`).join("\n");
+        const lines = [...summarize(answers), ...pickedRows(plan, coupon)].map(([a, b]) => `${a}: ${b}`).join("\n");
         fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -334,7 +342,7 @@ export default function StrategyQuestionnaire({
         }).catch(() => {});
       }
     },
-    [answers, contact, source],
+    [answers, contact, source, plan, coupon],
   );
 
   const checkStatus = useCallback(
@@ -366,7 +374,7 @@ export default function StrategyQuestionnaire({
       const r = await fetch("/api/booking?action=create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idempotencyKey: key, answers, contact, source: `${source} · ${window.location.pathname}` }),
+        body: JSON.stringify({ idempotencyKey: key, answers, contact, plan, coupon: coupon?.code, source: `${source} · ${window.location.pathname}` }),
       });
       data = await r.json().catch(() => ({}));
       if (!r.ok) {
@@ -420,7 +428,7 @@ export default function StrategyQuestionnaire({
   };
 
   // ---------------------------------------------------------------- screens
-  const summaryRows = summarize(answers);
+  const summaryRows = [...summarize(answers), ...pickedRows(plan, coupon)];
   const waSummary = () =>
     whatsappUrl(
       `Hi HastagCreator, I'd like to book a strategy session.\n\n${summaryRows.map(([a, b]) => `${a}: ${b}`).join("\n")}\n\nName: ${contact.name}\nBusiness: ${contact.business}\nWebsite/Instagram: ${contact.presence}`,

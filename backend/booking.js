@@ -4,6 +4,7 @@
  *   POST /api/booking?action=create   questionnaire → stored lead + Razorpay order
  *   POST /api/booking?action=verify   Razorpay checkout response → signature + payment check → paid
  *   POST /api/booking?action=webhook  Razorpay webhook (payment.captured / order.paid) – safety net
+ *   POST /api/booking?action=coupon   check a coupon code (see coupons.js)
  *   GET  /api/booking?action=status&id=…  booking status only (no personal data)
  *
  * Secrets are server-only (never VITE_-prefixed):
@@ -32,6 +33,7 @@ import {
   sendJson,
 } from './razorpay.js';
 import { recordProductPaymentFromWebhook } from './checkout.js';
+import { couponText, findCoupon } from './coupons.js';
 import {
   BOOKING_AMOUNT_PAISE,
   BOOKING_CURRENCY,
@@ -181,6 +183,10 @@ async function create(req) {
     whatsapp: clip(contact.whatsapp, 30),
     presence: clip(contact.presence, 200),
   };
+  // The coupon is checked again here: only a code the server knows is saved with the booking.
+  const coupon = findCoupon(body.coupon);
+  const plan = clip(body.plan, 60);
+  const picked = [plan, coupon && `coupon ${couponText(coupon)}`].filter(Boolean).join(' · ');
   const email = cleanContact.email;
   const phone = normalizePhone(cleanContact.whatsapp);
   const r = repo();
@@ -205,13 +211,15 @@ async function create(req) {
     contact: cleanContact,
     email,
     phone,
-    source: clip(body.source, 120),
+    source: clip([picked, body.source].filter(Boolean).join(' · '), 240),
     updatedAt: t,
   };
 
   if (!booking.orderId) {
     const notes = { booking_id: booking.id, name: cleanContact.name.slice(0, 250), business: cleanContact.business.slice(0, 250), email, whatsapp: phone };
     for (const [k, v] of summarize(cleanAnswers)) notes[k.toLowerCase().replace(/\W+/g, '_')] = String(v).slice(0, 250);
+    if (plan) notes.selected_plan = plan;
+    if (coupon) notes.coupon = couponText(coupon);
     const order = await razorpay('/orders', {
       method: 'POST',
       body: { amount: BOOKING_AMOUNT_PAISE, currency: BOOKING_CURRENCY, receipt: booking.id.slice(0, 40), notes },
@@ -229,6 +237,14 @@ async function create(req) {
     amount: BOOKING_AMOUNT_PAISE,
     currency: BOOKING_CURRENCY,
   };
+}
+
+async function coupon(req) {
+  sameOrigin(req);
+  rateLimit(req, 15, 'coupon');
+  const found = findCoupon(parse(await readRaw(req)).code);
+  if (!found) throw fail(404, 'This code is not valid.');
+  return found;
 }
 
 async function verify(req) {
@@ -292,6 +308,7 @@ export default async function handler(req, res) {
     if (req.method === 'GET' && action === 'status') return send(200, await status(req, url));
     if (req.method !== 'POST') throw fail(405, 'Method not allowed');
     if (action === 'create') return send(200, await create(req));
+    if (action === 'coupon') return send(200, await coupon(req));
     if (action === 'verify') return send(200, await verify(req));
     if (action === 'webhook') return send(200, await webhook(req));
     throw fail(404, 'Unknown action');

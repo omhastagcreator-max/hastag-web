@@ -17,8 +17,8 @@ describe("monthly offer", () => {
     for (const p of ALL_PLANS) if (p.was && p.price) expect(p.was).toBeGreaterThan(p.price);
   });
 
-  it("every page opens on a plan that exists", () => {
+  it("every page lists plans that exist", () => {
     expect(new Set(ALL_PLANS.map((p) => p.id)).size).toBe(ALL_PLANS.length);
-    for (const s of SERVICE_PAGES) for (const id of [s.defaultPlan, s.fromPlan]) expect(getPlan(id), id).toBeDefined();
+    for (const s of SERVICE_PAGES) for (const id of [...s.planIds, s.fromPlan]) expect(getPlan(id), id).toBeDefined();
   });
 });

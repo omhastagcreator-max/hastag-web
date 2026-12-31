@@ -153,7 +153,7 @@ export default function ServicePage({ page, media, work }: { page: ServicePageDa
         </div>
         <FinalBookingCTA
           source={`${page.slug}_final`}
-          service={getPlan(page.defaultPlan).service}
+          service={getPlan(page.planIds[0]).service}
           title="Let's talk about your brand."
           text="Book a one-to-one call. We will look at your product, tell you what is stopping your sales and suggest the right plan."
         />
